@@ -1,4 +1,153 @@
 export declare const damRouteErrors: {
+    listDerivedAssets: {
+        default: {
+            code: string;
+            status: number;
+            message: string;
+        };
+        request: {
+            AssetBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        response: {
+            AssetBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        byName: {
+            AssetBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetForbiddenError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetNotFoundError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetGoneError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+    };
+    findDerivedAsset: {
+        default: {
+            code: string;
+            status: number;
+            message: string;
+        };
+        request: {
+            AssetBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        response: {
+            AssetBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        byName: {
+            AssetBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetForbiddenError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetNotFoundError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetGoneError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+    };
+    deleteDerivedAsset: {
+        default: {
+            code: string;
+            status: number;
+            message: string;
+        };
+        request: {
+            AssetBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        response: {
+            AssetBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        byName: {
+            AssetBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetForbiddenError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetNotFoundError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetGoneError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetPreconditionFailedError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+    };
     ping: {
         default: {
             code: string;
@@ -1360,6 +1509,89 @@ export declare const damRouteErrors: {
                 message: string;
             };
             UploadNotFoundError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+    };
+    saveDerivedAsset: {
+        default: {
+            code: string;
+            status: number;
+            message: string;
+        };
+        request: {
+            UploadBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        response: {
+            UploadBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        byName: {
+            UploadBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetCannotBeSavedError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadForbiddenError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadNotFoundError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadGoneError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetForbiddenError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetNotFoundError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            AssetGoneError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            DerivedAssetConflictError: {
                 code: string;
                 status: number;
                 message: string;

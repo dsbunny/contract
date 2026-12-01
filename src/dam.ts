@@ -16,6 +16,7 @@ import {
 	UploadCompleteResponseSchema, UploadPartBodySchema, UploadPartResponseSchema, UploadPollResponseSchema,
 	CreateAssetFromUploadBodySchema, CreateAssetFromUploadResponseSchema,
 	CreateAssetFromUploadVersionBodySchema, CreateAssetFromUploadVersionResponseSchema,
+	CreateDerivedAssetFromUploadBodySchema, CreateDerivedAssetFromUploadResponseSchema,
 	GetAssetPosterResponseSchema, GetAssetResponseSchema, GetAssetSuggestionsResponseSchema,
 	GetAssetAvailabilityResponseSchema, GetAssetThumbnailResponseSchema, ListAssetPostersResponseSchema,
 	ListAssetsResponseSchema, GetAssetDownloadLocationResponseSchema,
@@ -29,6 +30,7 @@ import {
 	RecreateAssetPrevueBodySchema, RecreateAssetPrevueResponseSchema,
 	RecreateAssetPosterBodySchema, RecreateAssetPosterResponseSchema,
 	GetUploadResponseSchema, ListUploadsResponseSchema,
+	DerivedAssetParamsSchema, ListDerivedAssetsResponseSchema, FindDerivedAssetBodySchema, FindDerivedAssetResponseSchema,
 } from '@dsbunny/dam-schema';
 const headers = z.object({
 	'if-match': z.string().optional(), 'if-none-match': z.string().optional(),
@@ -37,8 +39,8 @@ const headers = z.object({
 
 const statuses: Partial<Record<keyof typeof damRouteErrors, 201 | 202 | 204>> = {
 	uploadInit: 201, uploadVersionInit: 201, uploadUrl: 201, registerPart: 202,
-	completeUpload: 201, saveAsset: 201, saveAssetVersion: 201,
-	deleteAsset: 204, deleteAssetVersion: 204,
+	completeUpload: 201, saveAsset: 201, saveAssetVersion: 201, saveDerivedAsset: 201,
+	deleteAsset: 204, deleteAssetVersion: 204, deleteDerivedAsset: 204,
 	recreateMetadata: 202, recreatePoster: 202, recreateAnimatedPoster: 202,
 	recreatePosterSeries: 202, recreateTileSeries: 202, recreatePrevue: 202,
 };
@@ -51,6 +53,7 @@ function defineContract<TRequest extends z.ZodType, TResponse extends z.ZodType>
 	response: TResponse;
 	allowNotModified?: boolean;
 	public?: boolean;
+	readOnly?: boolean;
 	summary?: string;
 }): ContractProcedure<TRequest, z.ZodType<{ status: number; body?: z.output<TResponse> }>,
 	Record<string, { code: string; status: number; message: string; data: typeof ErrorResponseSchema }>,
@@ -79,7 +82,7 @@ function defineContract<TRequest extends z.ZodType, TResponse extends z.ZodType>
 		spec: current => options.public ? ({ ...current, security: [] }) : ({
 			...current,
 			description: 'Requires a tenant:<tenant-id> scope. Array query parameters accept repeated or comma-separated values.',
-			security: [{ OAuth2ClientCredentials: [options.method === 'GET' ? 'api:read' : 'api:write'] }],
+			security: [{ OAuth2ClientCredentials: [options.method === 'GET' || options.readOnly ? 'api:read' : 'api:write'] }],
 			responses: { ...current.responses, '401': { description: 'Unauthorized' },
 				...(current.responses?.['403'] ? {} : { '403': { description: 'Forbidden' } }) },
 		}),
@@ -194,11 +197,27 @@ const damAssetMutationContracts = {
 		request: z.object({ headers, params: AssetVersionParamsSchema }),
 		response: z.void(),
 	}),
+	deleteDerivedAsset: defineContract({
+		operationId: 'deleteDerivedAsset', method: 'DELETE', path: '/api/v1/assets/{assetId}/derived/{derivedAssetId}',
+		request: z.object({ headers, params: DerivedAssetParamsSchema }),
+		response: z.void(),
+	}),
 	recoverAsset: recoverAssetContract,
 	patchAsset: patchAssetContract,
 };
 
 const damAssetMediaContracts = {
+	listDerivedAssets: defineContract({
+		operationId: 'listDerivedAssets', method: 'GET', path: '/api/v1/assets/{assetId}/derived',
+		request: z.object({ headers, params: AssetIdParamsSchema }),
+		response: ListDerivedAssetsResponseSchema,
+	}),
+	findDerivedAsset: defineContract({
+		operationId: 'findDerivedAsset', method: 'POST', path: '/api/v1/assets/{assetId}/derived/query',
+		request: z.object({ headers, params: AssetIdParamsSchema, body: FindDerivedAssetBodySchema }),
+		response: FindDerivedAssetResponseSchema,
+		readOnly: true,
+	}),
 	downloadLocation: defineContract({
 		operationId: 'downloadLocation', method: 'GET', path: '/api/v1/assets/{assetId}/download-location',
 		request: z.object({ headers, params: AssetIdParamsSchema, query: GetAssetDownloadLocationQuerySchema }),
@@ -230,6 +249,11 @@ const damAssetSaveContracts = {
 		operationId: 'saveAssetVersion', method: 'POST', path: '/api/v1/assets/{assetId}/save/{uploadId}/',
 		request: z.object({ headers, params: AssetUploadParamsSchema, query: CreateAssetFromUploadVersionQuerySchema, body: CreateAssetFromUploadVersionBodySchema }),
 		response: CreateAssetFromUploadVersionResponseSchema,
+	}),
+	saveDerivedAsset: defineContract({
+		operationId: 'saveDerivedAsset', method: 'POST', path: '/api/v1/assets/{assetId}/derived/save/{uploadId}/',
+		request: z.object({ headers, params: AssetUploadParamsSchema, body: CreateDerivedAssetFromUploadBodySchema }),
+		response: CreateDerivedAssetFromUploadResponseSchema,
 	}),
 };
 
