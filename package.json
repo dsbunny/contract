@@ -17,11 +17,11 @@
 	"devDependencies": {
 		"@dsbunny/canvasdb-schema": "github:dsbunny/canvasdb-schema#96dff04",
 		"@dsbunny/capdb-schema": "github:dsbunny/capdb-schema#5a2bf3a",
-		"@dsbunny/dam-schema": "github:dsbunny/dam-schema#9fb0b5d",
+		"@dsbunny/dam-schema": "github:dsbunny/dam-schema#6322a5c",
 		"@dsbunny/enclave-schema": "github:dsbunny/enclave-schema#8cb8d51",
 		"@dsbunny/error-schema": "github:dsbunny/error-schema#9f22488",
 		"@dsbunny/publisher-schema": "github:dsbunny/publisher-schema#aadc555",
-		"@dsbunny/recipedb-schema": "github:dsbunny/recipedb-schema#fa10e86",
+		"@dsbunny/recipedb-schema": "github:dsbunny/recipedb-schema#b911c60",
 		"@dsbunny/rmm-schema": "github:dsbunny/rmm-schema#86e59bd",
 		"@dsbunny/transcoder-one-schema": "github:dsbunny/transcoder-one-schema#3db0f9b",
 		"@dsbunny/transcoder-three-schema": "github:dsbunny/transcoder-three-schema#7f48cc2",

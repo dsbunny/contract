@@ -27055,6 +27055,10 @@ declare const damAssetMediaContracts: {
                     dx?: number | undefined;
                     dy?: number | undefined;
                 }[] | null | undefined;
+                resolution?: {
+                    width: number;
+                    height: number;
+                } | null | undefined;
             }[];
         } | undefined;
     }, unknown, z.core.$ZodTypeInternals<{
@@ -27901,6 +27905,10 @@ declare const damAssetMediaContracts: {
                     dx?: number | undefined;
                     dy?: number | undefined;
                 }[] | null | undefined;
+                resolution?: {
+                    width: number;
+                    height: number;
+                } | null | undefined;
             }[];
         } | undefined;
     }, unknown>>, Record<string, {
@@ -27946,6 +27954,10 @@ declare const damAssetMediaContracts: {
                 dWidth: z.ZodNumber;
                 dHeight: z.ZodNumber;
             }, z.core.$strip>>>>;
+            resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                width: z.ZodNumber;
+                height: z.ZodNumber;
+            }, z.core.$strip>>>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -37688,6 +37700,10 @@ declare const damAssetSaveContracts: {
                 dWidth: z.ZodNumber;
                 dHeight: z.ZodNumber;
             }, z.core.$strip>>>>;
+            resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                width: z.ZodNumber;
+                height: z.ZodNumber;
+            }, z.core.$strip>>>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -38533,6 +38549,10 @@ declare const damAssetSaveContracts: {
                     dx?: number | undefined;
                     dy?: number | undefined;
                 }[] | null | undefined;
+                resolution?: {
+                    width: number;
+                    height: number;
+                } | null | undefined;
             };
         } | undefined;
     }, unknown, z.core.$ZodTypeInternals<{
@@ -39379,6 +39399,10 @@ declare const damAssetSaveContracts: {
                     dx?: number | undefined;
                     dy?: number | undefined;
                 }[] | null | undefined;
+                resolution?: {
+                    width: number;
+                    height: number;
+                } | null | undefined;
             };
         } | undefined;
     }, unknown>>, Record<string, {

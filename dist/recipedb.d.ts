@@ -1062,6 +1062,127 @@ export declare const recipeDbContracts: {
                     is_active: z.ZodBoolean;
                     is_latest: z.ZodBoolean;
                 }, z.core.$strip>>;
+                derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    "@type": z.ZodLiteral<"DerivedPlaylistAssignment">;
+                    scheduled_playlist_id: z.ZodUUID;
+                    playlist: z.ZodObject<{
+                        "@type": z.ZodLiteral<"Playlist">;
+                        playlist_id: z.ZodUUID;
+                        name: z.ZodString;
+                        tags: z.ZodArray<z.ZodString>;
+                        entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                            "@type": z.ZodLiteral<"HTMLImageElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                        }, z.core.$strip>, z.ZodObject<{
+                            "@type": z.ZodLiteral<"HTMLVideoElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                        }, z.core.$strip>, z.ZodObject<{
+                            "@type": z.ZodLiteral<"CustomElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLImageElement">;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                asset_id: z.ZodUUID;
+                                derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            }, z.core.$strip>, z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLVideoElement">;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                asset_id: z.ZodUUID;
+                                derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            }, z.core.$strip>, z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLScriptElement">;
+                                asset_id: z.ZodUUID;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                            }, z.core.$strip>]>>>;
+                        }, z.core.$strip>]>>;
+                        is_derived: z.ZodLiteral<true>;
+                    }, z.core.$strip>;
+                    viewports: z.ZodArray<z.ZodObject<{
+                        "@type": z.ZodLiteral<"RecipeOutputDescriptor">;
+                        canvas_id: z.ZodUUID;
+                        viewport_id: z.ZodString;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>>>;
                 playlist_ids: z.ZodArray<z.ZodUUID>;
                 asset_ids: z.ZodArray<z.ZodUUID>;
                 recipe_data: z.ZodObject<{
@@ -1478,6 +1599,127 @@ export declare const recipeDbContracts: {
                     is_active: z.ZodBoolean;
                     is_latest: z.ZodBoolean;
                 }, z.core.$strip>>;
+                derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    "@type": z.ZodLiteral<"DerivedPlaylistAssignment">;
+                    scheduled_playlist_id: z.ZodUUID;
+                    playlist: z.ZodObject<{
+                        "@type": z.ZodLiteral<"Playlist">;
+                        playlist_id: z.ZodUUID;
+                        name: z.ZodString;
+                        tags: z.ZodArray<z.ZodString>;
+                        entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                            "@type": z.ZodLiteral<"HTMLImageElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                        }, z.core.$strip>, z.ZodObject<{
+                            "@type": z.ZodLiteral<"HTMLVideoElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                        }, z.core.$strip>, z.ZodObject<{
+                            "@type": z.ZodLiteral<"CustomElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLImageElement">;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                asset_id: z.ZodUUID;
+                                derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            }, z.core.$strip>, z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLVideoElement">;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                asset_id: z.ZodUUID;
+                                derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            }, z.core.$strip>, z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLScriptElement">;
+                                asset_id: z.ZodUUID;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                            }, z.core.$strip>]>>>;
+                        }, z.core.$strip>]>>;
+                        is_derived: z.ZodLiteral<true>;
+                    }, z.core.$strip>;
+                    viewports: z.ZodArray<z.ZodObject<{
+                        "@type": z.ZodLiteral<"RecipeOutputDescriptor">;
+                        canvas_id: z.ZodUUID;
+                        viewport_id: z.ZodString;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>>>;
                 playlist_ids: z.ZodArray<z.ZodUUID>;
                 asset_ids: z.ZodArray<z.ZodUUID>;
                 recipe_data: z.ZodObject<{
@@ -1936,6 +2178,127 @@ export declare const recipeDbContracts: {
                     is_active: z.ZodBoolean;
                     is_latest: z.ZodBoolean;
                 }, z.core.$strip>>;
+                derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    "@type": z.ZodLiteral<"DerivedPlaylistAssignment">;
+                    scheduled_playlist_id: z.ZodUUID;
+                    playlist: z.ZodObject<{
+                        "@type": z.ZodLiteral<"Playlist">;
+                        playlist_id: z.ZodUUID;
+                        name: z.ZodString;
+                        tags: z.ZodArray<z.ZodString>;
+                        entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                            "@type": z.ZodLiteral<"HTMLImageElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                        }, z.core.$strip>, z.ZodObject<{
+                            "@type": z.ZodLiteral<"HTMLVideoElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                        }, z.core.$strip>, z.ZodObject<{
+                            "@type": z.ZodLiteral<"CustomElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLImageElement">;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                asset_id: z.ZodUUID;
+                                derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            }, z.core.$strip>, z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLVideoElement">;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                asset_id: z.ZodUUID;
+                                derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            }, z.core.$strip>, z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLScriptElement">;
+                                asset_id: z.ZodUUID;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                            }, z.core.$strip>]>>>;
+                        }, z.core.$strip>]>>;
+                        is_derived: z.ZodLiteral<true>;
+                    }, z.core.$strip>;
+                    viewports: z.ZodArray<z.ZodObject<{
+                        "@type": z.ZodLiteral<"RecipeOutputDescriptor">;
+                        canvas_id: z.ZodUUID;
+                        viewport_id: z.ZodString;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>>>;
                 playlist_ids: z.ZodArray<z.ZodUUID>;
                 asset_ids: z.ZodArray<z.ZodUUID>;
                 recipe_data: z.ZodObject<{
@@ -2353,6 +2716,127 @@ export declare const recipeDbContracts: {
                     is_active: z.ZodBoolean;
                     is_latest: z.ZodBoolean;
                 }, z.core.$strip>>;
+                derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    "@type": z.ZodLiteral<"DerivedPlaylistAssignment">;
+                    scheduled_playlist_id: z.ZodUUID;
+                    playlist: z.ZodObject<{
+                        "@type": z.ZodLiteral<"Playlist">;
+                        playlist_id: z.ZodUUID;
+                        name: z.ZodString;
+                        tags: z.ZodArray<z.ZodString>;
+                        entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                            "@type": z.ZodLiteral<"HTMLImageElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                        }, z.core.$strip>, z.ZodObject<{
+                            "@type": z.ZodLiteral<"HTMLVideoElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                        }, z.core.$strip>, z.ZodObject<{
+                            "@type": z.ZodLiteral<"CustomElement">;
+                            asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                            version: z.ZodNumber;
+                            name: z.ZodString;
+                            href: z.ZodURL;
+                            expires: z.ZodOptional<z.ZodISODateTime>;
+                            size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
+                            md5: z.ZodString;
+                            integrity: z.ZodString;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLImageElement">;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                asset_id: z.ZodUUID;
+                                derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            }, z.core.$strip>, z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLVideoElement">;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                asset_id: z.ZodUUID;
+                                derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            }, z.core.$strip>, z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLScriptElement">;
+                                asset_id: z.ZodUUID;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                            }, z.core.$strip>]>>>;
+                        }, z.core.$strip>]>>;
+                        is_derived: z.ZodLiteral<true>;
+                    }, z.core.$strip>;
+                    viewports: z.ZodArray<z.ZodObject<{
+                        "@type": z.ZodLiteral<"RecipeOutputDescriptor">;
+                        canvas_id: z.ZodUUID;
+                        viewport_id: z.ZodString;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>>>;
                 playlist_ids: z.ZodArray<z.ZodUUID>;
                 asset_ids: z.ZodArray<z.ZodUUID>;
                 recipe_data: z.ZodObject<{
@@ -4079,76 +4563,16 @@ export declare const recipeDbContracts: {
                     canvas_id: z.ZodUUID;
                     viewport_ids: z.ZodArray<z.ZodString>;
                 }, z.core.$strip>>;
-            }, z.core.$strip>;
-            derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                "@type": z.ZodLiteral<"DerivedPlaylistAssignment">;
-                scheduled_playlist_id: z.ZodUUID;
-                playlist: z.ZodObject<{
-                    "@type": z.ZodLiteral<"Playlist">;
-                    playlist_id: z.ZodUUID;
-                    name: z.ZodString;
-                    tags: z.ZodArray<z.ZodString>;
-                    entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
-                        "@type": z.ZodLiteral<"HTMLImageElement">;
-                        asset_id: z.ZodUUID;
-                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                        version: z.ZodNumber;
+                derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    "@type": z.ZodLiteral<"DerivedPlaylistAssignment">;
+                    scheduled_playlist_id: z.ZodUUID;
+                    playlist: z.ZodObject<{
+                        "@type": z.ZodLiteral<"Playlist">;
+                        playlist_id: z.ZodUUID;
                         name: z.ZodString;
-                        href: z.ZodURL;
-                        expires: z.ZodOptional<z.ZodISODateTime>;
-                        size: z.ZodNumber;
-                        hash: z.ZodObject<{
-                            "@type": z.ZodLiteral<"HashValue">;
-                            method: z.ZodLiteral<"SHA256">;
-                            hex: z.ZodString;
-                        }, z.core.$strip>;
-                        md5: z.ZodString;
-                        integrity: z.ZodString;
-                        duration: z.ZodNumber;
-                        params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                    }, z.core.$strip>, z.ZodObject<{
-                        "@type": z.ZodLiteral<"HTMLVideoElement">;
-                        asset_id: z.ZodUUID;
-                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                        version: z.ZodNumber;
-                        name: z.ZodString;
-                        href: z.ZodURL;
-                        expires: z.ZodOptional<z.ZodISODateTime>;
-                        size: z.ZodNumber;
-                        hash: z.ZodObject<{
-                            "@type": z.ZodLiteral<"HashValue">;
-                            method: z.ZodLiteral<"SHA256">;
-                            hex: z.ZodString;
-                        }, z.core.$strip>;
-                        md5: z.ZodString;
-                        integrity: z.ZodString;
-                        duration: z.ZodNumber;
-                        params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                    }, z.core.$strip>, z.ZodObject<{
-                        "@type": z.ZodLiteral<"CustomElement">;
-                        asset_id: z.ZodUUID;
-                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                        version: z.ZodNumber;
-                        name: z.ZodString;
-                        href: z.ZodURL;
-                        expires: z.ZodOptional<z.ZodISODateTime>;
-                        size: z.ZodNumber;
-                        hash: z.ZodObject<{
-                            "@type": z.ZodLiteral<"HashValue">;
-                            method: z.ZodLiteral<"SHA256">;
-                            hex: z.ZodString;
-                        }, z.core.$strip>;
-                        md5: z.ZodString;
-                        integrity: z.ZodString;
-                        duration: z.ZodNumber;
-                        params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                        sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                        tags: z.ZodArray<z.ZodString>;
+                        entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
                             "@type": z.ZodLiteral<"HTMLImageElement">;
-                            hash: z.ZodObject<{
-                                "@type": z.ZodLiteral<"HashValue">;
-                                method: z.ZodLiteral<"SHA256">;
-                                hex: z.ZodString;
-                            }, z.core.$strip>;
                             asset_id: z.ZodUUID;
                             derived_asset_id: z.ZodOptional<z.ZodUUID>;
                             version: z.ZodNumber;
@@ -4156,16 +4580,17 @@ export declare const recipeDbContracts: {
                             href: z.ZodURL;
                             expires: z.ZodOptional<z.ZodISODateTime>;
                             size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
                             md5: z.ZodString;
                             integrity: z.ZodString;
+                            duration: z.ZodNumber;
                             params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                         }, z.core.$strip>, z.ZodObject<{
                             "@type": z.ZodLiteral<"HTMLVideoElement">;
-                            hash: z.ZodObject<{
-                                "@type": z.ZodLiteral<"HashValue">;
-                                method: z.ZodLiteral<"SHA256">;
-                                hex: z.ZodString;
-                            }, z.core.$strip>;
                             asset_id: z.ZodUUID;
                             derived_asset_id: z.ZodOptional<z.ZodUUID>;
                             version: z.ZodNumber;
@@ -4173,12 +4598,19 @@ export declare const recipeDbContracts: {
                             href: z.ZodURL;
                             expires: z.ZodOptional<z.ZodISODateTime>;
                             size: z.ZodNumber;
+                            hash: z.ZodObject<{
+                                "@type": z.ZodLiteral<"HashValue">;
+                                method: z.ZodLiteral<"SHA256">;
+                                hex: z.ZodString;
+                            }, z.core.$strip>;
                             md5: z.ZodString;
                             integrity: z.ZodString;
+                            duration: z.ZodNumber;
                             params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                         }, z.core.$strip>, z.ZodObject<{
-                            "@type": z.ZodLiteral<"HTMLScriptElement">;
+                            "@type": z.ZodLiteral<"CustomElement">;
                             asset_id: z.ZodUUID;
+                            derived_asset_id: z.ZodOptional<z.ZodUUID>;
                             version: z.ZodNumber;
                             name: z.ZodString;
                             href: z.ZodURL;
@@ -4191,18 +4623,70 @@ export declare const recipeDbContracts: {
                             }, z.core.$strip>;
                             md5: z.ZodString;
                             integrity: z.ZodString;
-                        }, z.core.$strip>]>>>;
-                    }, z.core.$strip>]>>;
-                    is_derived: z.ZodLiteral<true>;
-                }, z.core.$strip>;
-                viewports: z.ZodArray<z.ZodObject<{
-                    "@type": z.ZodLiteral<"RecipeOutputDescriptor">;
-                    canvas_id: z.ZodUUID;
-                    viewport_id: z.ZodString;
-                }, z.core.$strip>>;
-            }, z.core.$strip>>>;
+                            duration: z.ZodNumber;
+                            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLImageElement">;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                asset_id: z.ZodUUID;
+                                derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            }, z.core.$strip>, z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLVideoElement">;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                asset_id: z.ZodUUID;
+                                derived_asset_id: z.ZodOptional<z.ZodUUID>;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+                            }, z.core.$strip>, z.ZodObject<{
+                                "@type": z.ZodLiteral<"HTMLScriptElement">;
+                                asset_id: z.ZodUUID;
+                                version: z.ZodNumber;
+                                name: z.ZodString;
+                                href: z.ZodURL;
+                                expires: z.ZodOptional<z.ZodISODateTime>;
+                                size: z.ZodNumber;
+                                hash: z.ZodObject<{
+                                    "@type": z.ZodLiteral<"HashValue">;
+                                    method: z.ZodLiteral<"SHA256">;
+                                    hex: z.ZodString;
+                                }, z.core.$strip>;
+                                md5: z.ZodString;
+                                integrity: z.ZodString;
+                            }, z.core.$strip>]>>>;
+                        }, z.core.$strip>]>>;
+                        is_derived: z.ZodLiteral<true>;
+                    }, z.core.$strip>;
+                    viewports: z.ZodArray<z.ZodObject<{
+                        "@type": z.ZodLiteral<"RecipeOutputDescriptor">;
+                        canvas_id: z.ZodUUID;
+                        viewport_id: z.ZodString;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>>>;
+            }, z.core.$strip>;
             expires: z.ZodOptional<z.ZodISODateTime>;
-        }, z.core.$strip>;
+        }, z.core.$strict>;
     }, z.core.$strip>, z.ZodObject<{
         status: z.ZodLiteral<204>;
     }, z.core.$strip> | z.ZodObject<{
