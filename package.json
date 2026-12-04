@@ -15,7 +15,7 @@
 		"test": "node --test test/*.test.mjs"
 	},
 	"devDependencies": {
-		"@dsbunny/canvasdb-schema": "github:dsbunny/canvasdb-schema#96dff04",
+		"@dsbunny/canvasdb-schema": "github:dsbunny/canvasdb-schema#05b8fd3",
 		"@dsbunny/capdb-schema": "github:dsbunny/capdb-schema#5a2bf3a",
 		"@dsbunny/dam-schema": "github:dsbunny/dam-schema#6322a5c",
 		"@dsbunny/enclave-schema": "github:dsbunny/enclave-schema#8cb8d51",

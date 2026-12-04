@@ -153,8 +153,6 @@ export declare const canvasDbContracts: {
     suggest: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         query: z.ZodObject<{
             q: z.ZodOptional<z.ZodString>;
-            c: z.ZodOptional<z.ZodString>;
-            t: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodObject<{
         status: z.ZodLiteral<204>;
@@ -178,8 +176,6 @@ export declare const canvasDbContracts: {
             inputSchema: z.ZodObject<{
                 query: z.ZodObject<{
                     q: z.ZodOptional<z.ZodString>;
-                    c: z.ZodOptional<z.ZodString>;
-                    t: z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>;
             }, z.core.$strip>;
             outputSchema: z.ZodObject<{
