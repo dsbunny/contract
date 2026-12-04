@@ -4768,8 +4768,6 @@ export declare const recipeDbContracts: {
     suggestPlaylist: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         query: z.ZodObject<{
             q: z.ZodOptional<z.ZodString>;
-            c: z.ZodOptional<z.ZodString>;
-            t: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodObject<{
         status: z.ZodLiteral<204>;
@@ -4777,8 +4775,8 @@ export declare const recipeDbContracts: {
         status: z.ZodLiteral<200 | 201>;
         body: z.ZodObject<{
             '@type': z.ZodOptional<z.ZodLiteral<"GetPlaylistSuggestionsResponse">>;
-            c: z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>;
-            s: z.ZodArray<z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>>;
+            c: z.ZodString;
+            s: z.ZodArray<z.ZodString>;
         }, z.core.$strip>;
     }, z.core.$strip> | z.ZodUnion<readonly [z.ZodObject<{
         status: z.ZodLiteral<204>;
@@ -4786,8 +4784,8 @@ export declare const recipeDbContracts: {
         status: z.ZodLiteral<200 | 201>;
         body: z.ZodObject<{
             '@type': z.ZodOptional<z.ZodLiteral<"GetPlaylistSuggestionsResponse">>;
-            c: z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>;
-            s: z.ZodArray<z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>>;
+            c: z.ZodString;
+            s: z.ZodArray<z.ZodString>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodObject<{
         status: z.ZodLiteral<304>;
