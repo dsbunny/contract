@@ -21,7 +21,7 @@
 		"@dsbunny/enclave-schema": "github:dsbunny/enclave-schema#8cb8d51",
 		"@dsbunny/error-schema": "github:dsbunny/error-schema#9f22488",
 		"@dsbunny/publisher-schema": "github:dsbunny/publisher-schema#aadc555",
-		"@dsbunny/recipedb-schema": "github:dsbunny/recipedb-schema#65627d7",
+		"@dsbunny/recipedb-schema": "github:dsbunny/recipedb-schema#57f21dd",
 		"@dsbunny/rmm-schema": "github:dsbunny/rmm-schema#c3854c2",
 		"@dsbunny/transcoder-one-schema": "github:dsbunny/transcoder-one-schema#3db0f9b",
 		"@dsbunny/transcoder-three-schema": "github:dsbunny/transcoder-three-schema#7f48cc2",

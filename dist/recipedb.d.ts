@@ -4819,6 +4819,50 @@ export declare const recipeDbContracts: {
             };
         };
     } & Record<never, never>>;
+    suggestRecipeInput: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
+        query: z.ZodObject<{
+            q: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
+    }, z.core.$strip>, z.ZodObject<{
+        status: z.ZodLiteral<204>;
+    }, z.core.$strip> | z.ZodObject<{
+        status: z.ZodLiteral<200 | 201>;
+        body: z.ZodObject<{
+            '@type': z.ZodOptional<z.ZodLiteral<"GetRecipeInputSuggestionsResponse">>;
+            c: z.ZodString;
+            s: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>;
+    }, z.core.$strip> | z.ZodUnion<readonly [z.ZodObject<{
+        status: z.ZodLiteral<204>;
+    }, z.core.$strip> | z.ZodObject<{
+        status: z.ZodLiteral<200 | 201>;
+        body: z.ZodObject<{
+            '@type': z.ZodOptional<z.ZodLiteral<"GetRecipeInputSuggestionsResponse">>;
+            c: z.ZodString;
+            s: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>;
+    }, z.core.$strip>, z.ZodObject<{
+        status: z.ZodLiteral<304>;
+    }, z.core.$strip>]>, import("@orpc/contract").MergedErrorMap<Record<never, never>, Record<string, ErrorDefinition & {
+        data: typeof ErrorResponseSchema;
+    }>>, {
+        routeErrors: {
+            default: string;
+            byName: Record<string, string>;
+            request: {
+                default: string;
+                byName: {
+                    RecipeDbBadRequestError: string;
+                };
+            };
+            response: {
+                default: string;
+                byName: {
+                    RecipeDbBadGatewayError: string;
+                };
+            };
+        };
+    } & Record<never, never>>;
     playlistAvailability: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         query: z.ZodObject<{
             name: z.ZodString;

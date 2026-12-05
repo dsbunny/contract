@@ -5,10 +5,12 @@ import * as z from 'zod';
 import {
 	RecipeDbRecipeIdParamsSchema, PlaylistIdParamsSchema,
 	ListRecipeInputsQuerySchema, ListRecipesQuerySchema, GetPlaylistSuggestionsQuerySchema,
+	GetRecipeInputSuggestionsQuerySchema,
 	GetPlaylistAvailabilityQuerySchema, ListPlaylistsQuerySchema,
 	CreatePlaylistBodySchema, CreatePlaylistResponseSchema, CreateRecipeBodySchema, CreateRecipeResponseSchema,
 	GetPlaylistAvailabilityResponseSchema, GetPlaylistResponseSchema, GetPlaylistSuggestionsResponseSchema,
 	GetRecipeInputResponseSchema, GetRecipeLinkResponseSchema, GetRecipeResponseSchema,
+	GetRecipeInputSuggestionsResponseSchema,
 	ListPlaylistsResponseSchema, ListRecipeInputsResponseSchema, ListRecipesResponseSchema,
 	PatchPlaylistBodySchema, PatchPlaylistResponseSchema, QueryPlaylistByTemplateBodySchema,
 	QueryPlaylistByTemplateResponseSchema,
@@ -24,6 +26,7 @@ const headers = z.object({
 	'if-modified-since': z.string().optional(), 'if-unmodified-since': z.string().optional(),
 }).optional();
 const suggestDefault = error('E2080', 500, 'An error occurred while retrieving playlist suggestions.');
+const suggestInputDefault = error('E2107', 500, 'An error occurred while retrieving recipe input suggestions.');
 const availabilityRequest = error('E2043', 400, 'Invalid playlist name.');
 
 function defineRecipeContract<TInput extends z.ZodType, TBody extends z.ZodType>(options: {
@@ -134,6 +137,14 @@ export const recipeDbContracts = {
 		response: error('E2088', 502, 'Bad gateway error while retrieving playlist suggestions.'),
 		defaultError: suggestDefault,
 		byName: { RecipeDbForbiddenError: error('E2079', 403, 'Forbidden while retrieving playlist suggestions.'), ZodError: error('E2101', 500, 'Internal server error while retrieving playlist suggestions.') },
+	}),
+	suggestRecipeInput: defineRecipeContract({
+		method: 'GET', path: '/api/v3/recipe-inputs/suggest', operationId: 'suggestRecipeInput',
+		input: z.object({ query: GetRecipeInputSuggestionsQuerySchema }), body: GetRecipeInputSuggestionsResponseSchema, handlerRequest: false,
+		request: suggestInputDefault,
+		response: error('E2108', 502, 'Bad gateway error while retrieving recipe input suggestions.'),
+		defaultError: suggestInputDefault,
+		byName: { RecipeDbForbiddenError: error('E2109', 403, 'Forbidden while retrieving recipe input suggestions.'), ZodError: error('E2110', 500, 'Internal server error while retrieving recipe input suggestions.') },
 	}),
 	playlistAvailability: defineRecipeContract({
 		method: 'GET', path: '/api/v1/playlists/availability', operationId: 'playlistAvailability',
