@@ -84,7 +84,8 @@ export declare const rmmAdminContracts: {
             '@type': "ListAgentsResponse";
             agents: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -92,6 +93,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -136,7 +138,8 @@ export declare const rmmAdminContracts: {
             '@type': "ListAgentsResponse";
             agents: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -144,6 +147,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -220,7 +224,8 @@ export declare const rmmAdminContracts: {
             '@type': "GetAgentResponse";
             agent: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -228,6 +233,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -271,7 +277,8 @@ export declare const rmmAdminContracts: {
             '@type': "GetAgentResponse";
             agent: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -279,6 +286,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -350,7 +358,8 @@ export declare const rmmAdminContracts: {
             agent_data: z.ZodObject<{
                 "@type": z.ZodDefault<z.ZodString>;
                 name: z.ZodString;
-                tags: z.ZodArray<z.ZodString>;
+                user_tags: z.ZodArray<z.ZodString>;
+                system_tags: z.ZodArray<z.ZodString>;
             }, z.core.$strip>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
@@ -359,7 +368,8 @@ export declare const rmmAdminContracts: {
             '@type': "UpdateAgentResponse";
             agent: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -367,6 +377,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -410,7 +421,8 @@ export declare const rmmAdminContracts: {
             '@type': "UpdateAgentResponse";
             agent: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -418,6 +430,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -518,7 +531,8 @@ export declare const rmmAdminContracts: {
             '@type': "PatchAgentResponse";
             agent: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -526,6 +540,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -569,7 +584,8 @@ export declare const rmmAdminContracts: {
             '@type': "PatchAgentResponse";
             agent: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -577,6 +593,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -1130,7 +1147,6 @@ export declare const rmmAdminContracts: {
             '@type': "ListDevicesResponse";
             devices: {
                 name: string;
-                tags: string[];
                 user_tags: string[];
                 system_tags: string[];
                 tenant_id: string;
@@ -1139,6 +1155,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -1223,7 +1240,8 @@ export declare const rmmAdminContracts: {
             next_token: string | null;
             agents?: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -1231,6 +1249,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -1274,7 +1293,6 @@ export declare const rmmAdminContracts: {
             '@type': "ListDevicesResponse";
             devices: {
                 name: string;
-                tags: string[];
                 user_tags: string[];
                 system_tags: string[];
                 tenant_id: string;
@@ -1283,6 +1301,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -1367,7 +1386,8 @@ export declare const rmmAdminContracts: {
             next_token: string | null;
             agents?: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -1375,6 +1395,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -1452,7 +1473,6 @@ export declare const rmmAdminContracts: {
             '@type': "GetDeviceResponse";
             device: {
                 name: string;
-                tags: string[];
                 user_tags: string[];
                 system_tags: string[];
                 tenant_id: string;
@@ -1461,6 +1481,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -1545,7 +1566,8 @@ export declare const rmmAdminContracts: {
             next_token: string | null;
             agents?: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -1553,6 +1575,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -1596,7 +1619,6 @@ export declare const rmmAdminContracts: {
             '@type': "GetDeviceResponse";
             device: {
                 name: string;
-                tags: string[];
                 user_tags: string[];
                 system_tags: string[];
                 tenant_id: string;
@@ -1605,6 +1627,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -1689,7 +1712,8 @@ export declare const rmmAdminContracts: {
             next_token: string | null;
             agents?: {
                 name: string;
-                tags: string[];
+                user_tags: string[];
+                system_tags: string[];
                 tenant_id: string;
                 device_id: string;
                 agent_id: string;
@@ -1697,6 +1721,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -1832,7 +1857,6 @@ export declare const rmmAdminContracts: {
             '@type': "PatchDeviceResponse";
             device: {
                 name: string;
-                tags: string[];
                 user_tags: string[];
                 system_tags: string[];
                 tenant_id: string;
@@ -1841,6 +1865,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -1929,7 +1954,6 @@ export declare const rmmAdminContracts: {
             '@type': "PatchDeviceResponse";
             device: {
                 name: string;
-                tags: string[];
                 user_tags: string[];
                 system_tags: string[];
                 tenant_id: string;
@@ -1938,6 +1962,7 @@ export declare const rmmAdminContracts: {
                 modify_timestamp: string;
                 is_deleted: boolean;
                 is_in_desired_state: boolean;
+                tags: string[];
                 '@type': string;
                 desired_state: {
                     uri: string | null;
@@ -2619,7 +2644,8 @@ export declare const rmmAdminContracts: {
             agent_data: z.ZodObject<{
                 "@type": z.ZodDefault<z.ZodString>;
                 name: z.ZodString;
-                tags: z.ZodArray<z.ZodString>;
+                user_tags: z.ZodArray<z.ZodString>;
+                system_tags: z.ZodArray<z.ZodString>;
             }, z.core.$strip>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
@@ -2735,7 +2761,8 @@ export declare const rmmContracts: {
             device_data: z.ZodObject<{
                 "@type": z.ZodDefault<z.ZodString>;
                 name: z.ZodString;
-                tags: z.ZodArray<z.ZodString>;
+                user_tags: z.ZodArray<z.ZodString>;
+                system_tags: z.ZodArray<z.ZodString>;
             }, z.core.$strip>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{

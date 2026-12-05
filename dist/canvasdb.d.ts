@@ -573,7 +573,8 @@ export declare const canvasDbContracts: {
             canvas_data: z.ZodObject<{
                 "@type": z.ZodLiteral<"CanvasBase">;
                 name: z.ZodString;
-                tags: z.ZodArray<z.ZodString>;
+                user_tags: z.ZodArray<z.ZodString>;
+                system_tags: z.ZodArray<z.ZodString>;
                 width: z.ZodNumber;
                 height: z.ZodNumber;
                 frame_rate: z.ZodNumber;
@@ -643,7 +644,8 @@ export declare const canvasDbContracts: {
                     canvas_data: z.ZodObject<{
                         "@type": z.ZodLiteral<"CanvasBase">;
                         name: z.ZodString;
-                        tags: z.ZodArray<z.ZodString>;
+                        user_tags: z.ZodArray<z.ZodString>;
+                        system_tags: z.ZodArray<z.ZodString>;
                         width: z.ZodNumber;
                         height: z.ZodNumber;
                         frame_rate: z.ZodNumber;

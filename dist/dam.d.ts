@@ -4504,11 +4504,11 @@ declare const damAssetQueryContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -6856,11 +6856,11 @@ declare const damAssetQueryContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -9245,11 +9245,11 @@ declare const damAssetQueryContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -11597,11 +11597,11 @@ declare const damAssetQueryContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -14066,11 +14066,11 @@ declare const damAssetMutationContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -16417,11 +16417,11 @@ declare const damAssetMutationContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -18908,11 +18908,11 @@ declare const damAssetMutationContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -21259,11 +21259,11 @@ declare const damAssetMutationContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -23667,11 +23667,11 @@ declare const damAssetMutationContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -26018,11 +26018,11 @@ declare const damAssetMutationContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -30404,11 +30404,11 @@ declare const damAssetSaveContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -32755,11 +32755,11 @@ declare const damAssetSaveContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -35142,11 +35142,11 @@ declare const damAssetSaveContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
@@ -37493,11 +37493,11 @@ declare const damAssetSaveContracts: {
                         };
                     } | undefined;
                 })[];
-                tags: string[];
                 asset_id: string;
                 create_timestamp: string;
                 modify_timestamp: string;
                 is_deleted: boolean;
+                tags: string[];
                 '@type': "Asset";
                 poster_metadata?: {
                     '@type': "PosterMetadata";
