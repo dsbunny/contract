@@ -51,19 +51,19 @@ const getAssetRequest = z.object({
     query: GetAssetQuerySchema,
 });
 const getAssetContract = defineContract({
-    operationId: 'getAsset', method: 'GET', path: '/api/v1/assets/{assetId}',
+    operationId: 'getAsset', method: 'GET', path: '/api/v1/assets/{asset_id}',
     request: getAssetRequest,
     response: GetAssetResponseSchema, allowNotModified: true,
 });
 const recoverAssetRequest = z.object({ headers, params: AssetIdParamsSchema, body: RecoverAssetBodySchema });
 const recoverAssetContract = defineContract({
-    operationId: 'recoverAsset', method: 'POST', path: '/api/v1/assets/{assetId}/recover',
+    operationId: 'recoverAsset', method: 'POST', path: '/api/v1/assets/{asset_id}/recover',
     request: recoverAssetRequest,
     response: RecoverAssetResponseSchema,
 });
 const patchAssetRequest = z.object({ headers, params: AssetIdParamsSchema, body: PatchAssetBodySchema });
 const patchAssetContract = defineContract({
-    operationId: 'patchAsset', method: 'PATCH', path: '/api/v1/assets/{assetId}',
+    operationId: 'patchAsset', method: 'PATCH', path: '/api/v1/assets/{asset_id}',
     request: patchAssetRequest,
     response: PatchAssetResponseSchema,
 });
@@ -74,27 +74,27 @@ const damUploadContracts = {
         response: CreateUploadResponseSchema,
     }),
     uploadVersionInit: defineContract({
-        operationId: 'uploadVersionInit', method: 'POST', path: '/api/v1/assets/{assetId}/upload/init',
+        operationId: 'uploadVersionInit', method: 'POST', path: '/api/v1/assets/{asset_id}/upload/init',
         request: z.object({ headers, params: AssetIdParamsSchema, body: CreateUploadVersionBodySchema }),
         response: CreateUploadVersionResponseSchema,
     }),
     uploadUrl: defineContract({
-        operationId: 'uploadUrl', method: 'POST', path: '/api/v1/upload/{uploadId}/generate-url',
+        operationId: 'uploadUrl', method: 'POST', path: '/api/v1/upload/{upload_id}/generate-url',
         request: z.object({ headers, params: UploadIdParamsSchema, body: CreateUploadUrlBodySchema }),
         response: CreateUploadUrlResponseSchema,
     }),
     registerPart: defineContract({
-        operationId: 'registerPart', method: 'POST', path: '/api/v1/upload/{uploadId}/register-part',
+        operationId: 'registerPart', method: 'POST', path: '/api/v1/upload/{upload_id}/register-part',
         request: z.object({ headers, params: UploadIdParamsSchema, body: UploadPartBodySchema }),
         response: UploadPartResponseSchema,
     }),
     patchUpload: defineContract({
-        operationId: 'patchUpload', method: 'PATCH', path: '/api/v1/upload/{uploadId}',
+        operationId: 'patchUpload', method: 'PATCH', path: '/api/v1/upload/{upload_id}',
         request: z.object({ headers, params: UploadIdParamsSchema, body: PatchUploadBodySchema }),
         response: PatchUploadResponseSchema,
     }),
     completeUpload: defineContract({
-        operationId: 'completeUpload', method: 'POST', path: '/api/v1/upload/{uploadId}/complete',
+        operationId: 'completeUpload', method: 'POST', path: '/api/v1/upload/{upload_id}/complete',
         request: z.object({ headers, params: UploadIdParamsSchema, body: UploadCompleteBodySchema }),
         response: UploadCompleteResponseSchema,
     }),
@@ -104,7 +104,7 @@ const damUploadContracts = {
         response: UploadPollResponseSchema, allowNotModified: true,
     }),
     upload: defineContract({
-        operationId: 'upload', method: 'GET', path: '/api/v1/upload/{uploadId}',
+        operationId: 'upload', method: 'GET', path: '/api/v1/upload/{upload_id}',
         request: z.object({ headers, params: UploadIdParamsSchema }),
         response: GetUploadResponseSchema,
     }),
@@ -139,17 +139,17 @@ const damAssetQueryContracts = {
 const damAssetMutationContracts = {
     getAsset: getAssetContract,
     deleteAsset: defineContract({
-        operationId: 'deleteAsset', method: 'DELETE', path: '/api/v1/assets/{assetId}',
+        operationId: 'deleteAsset', method: 'DELETE', path: '/api/v1/assets/{asset_id}',
         request: z.object({ headers, params: AssetIdParamsSchema }),
         response: z.void(),
     }),
     deleteAssetVersion: defineContract({
-        operationId: 'deleteAssetVersion', method: 'DELETE', path: '/api/v1/assets/{assetId}/version/{versionNumber}',
+        operationId: 'deleteAssetVersion', method: 'DELETE', path: '/api/v1/assets/{asset_id}/version/{version_number}',
         request: z.object({ headers, params: AssetVersionParamsSchema }),
         response: z.void(),
     }),
     deleteDerivedAsset: defineContract({
-        operationId: 'deleteDerivedAsset', method: 'DELETE', path: '/api/v1/assets/{assetId}/derived/{derivedAssetId}',
+        operationId: 'deleteDerivedAsset', method: 'DELETE', path: '/api/v1/assets/{asset_id}/derived/{derived_asset_id}',
         request: z.object({ headers, params: DerivedAssetParamsSchema }),
         response: z.void(),
     }),
@@ -158,49 +158,49 @@ const damAssetMutationContracts = {
 };
 const damAssetMediaContracts = {
     listDerivedAssets: defineContract({
-        operationId: 'listDerivedAssets', method: 'GET', path: '/api/v1/assets/{assetId}/derived',
+        operationId: 'listDerivedAssets', method: 'GET', path: '/api/v1/assets/{asset_id}/derived',
         request: z.object({ headers, params: AssetIdParamsSchema }),
         response: ListDerivedAssetsResponseSchema,
     }),
     findDerivedAsset: defineContract({
-        operationId: 'findDerivedAsset', method: 'POST', path: '/api/v1/assets/{assetId}/derived/query',
+        operationId: 'findDerivedAsset', method: 'POST', path: '/api/v1/assets/{asset_id}/derived/query',
         request: z.object({ headers, params: AssetIdParamsSchema, body: FindDerivedAssetBodySchema }),
         response: FindDerivedAssetResponseSchema,
         readOnly: true,
     }),
     downloadLocation: defineContract({
-        operationId: 'downloadLocation', method: 'GET', path: '/api/v1/assets/{assetId}/download-location',
+        operationId: 'downloadLocation', method: 'GET', path: '/api/v1/assets/{asset_id}/download-location',
         request: z.object({ headers, params: AssetIdParamsSchema, query: GetAssetDownloadLocationQuerySchema }),
         response: GetAssetDownloadLocationResponseSchema,
     }),
     posters: defineContract({
-        operationId: 'posters', method: 'GET', path: '/api/v1/assets/{assetId}/poster-series',
+        operationId: 'posters', method: 'GET', path: '/api/v1/assets/{asset_id}/poster-series',
         request: z.object({ headers, params: AssetIdParamsSchema, query: ListAssetPostersQuerySchema }),
         response: ListAssetPostersResponseSchema,
     }),
     poster: defineContract({
-        operationId: 'poster', method: 'GET', path: '/api/v1/assets/{assetId}/poster',
+        operationId: 'poster', method: 'GET', path: '/api/v1/assets/{asset_id}/poster',
         request: z.object({ headers, params: AssetIdParamsSchema }), response: GetAssetPosterResponseSchema,
     }),
     thumbnail: defineContract({
-        operationId: 'thumbnail', method: 'GET', path: '/api/v1/assets/{assetId}/thumbnail',
+        operationId: 'thumbnail', method: 'GET', path: '/api/v1/assets/{asset_id}/thumbnail',
         request: z.object({ headers, params: AssetIdParamsSchema, query: GetAssetThumbnailQuerySchema }),
         response: GetAssetThumbnailResponseSchema,
     }),
 };
 const damAssetSaveContracts = {
     saveAsset: defineContract({
-        operationId: 'saveAsset', method: 'POST', path: '/api/v1/assets/save/{uploadId}/',
+        operationId: 'saveAsset', method: 'POST', path: '/api/v1/assets/save/{upload_id}/',
         request: z.object({ headers, params: UploadIdParamsSchema, query: CreateAssetFromUploadQuerySchema, body: CreateAssetFromUploadBodySchema }),
         response: CreateAssetFromUploadResponseSchema,
     }),
     saveAssetVersion: defineContract({
-        operationId: 'saveAssetVersion', method: 'POST', path: '/api/v1/assets/{assetId}/save/{uploadId}/',
+        operationId: 'saveAssetVersion', method: 'POST', path: '/api/v1/assets/{asset_id}/save/{upload_id}/',
         request: z.object({ headers, params: AssetUploadParamsSchema, query: CreateAssetFromUploadVersionQuerySchema, body: CreateAssetFromUploadVersionBodySchema }),
         response: CreateAssetFromUploadVersionResponseSchema,
     }),
     saveDerivedAsset: defineContract({
-        operationId: 'saveDerivedAsset', method: 'POST', path: '/api/v1/assets/{assetId}/derived/save/{uploadId}/',
+        operationId: 'saveDerivedAsset', method: 'POST', path: '/api/v1/assets/{asset_id}/derived/save/{upload_id}/',
         request: z.object({ headers, params: AssetUploadParamsSchema, body: CreateDerivedAssetFromUploadBodySchema }),
         response: CreateDerivedAssetFromUploadResponseSchema,
     }),
@@ -208,32 +208,32 @@ const damAssetSaveContracts = {
 const damAssetContracts = Object.assign({}, damAssetMutationContracts, damAssetMediaContracts, damAssetSaveContracts);
 const damRecreateContracts = {
     recreateMetadata: defineContract({
-        operationId: 'recreateMetadata', method: 'POST', path: '/api/v1/assets/{assetId}/metadata/recreate',
+        operationId: 'recreateMetadata', method: 'POST', path: '/api/v1/assets/{asset_id}/metadata/recreate',
         request: z.object({ headers, params: AssetIdParamsSchema, body: RecreateAssetMetadataBodySchema }),
         response: RecreateAssetMetadataResponseSchema,
     }),
     recreatePoster: defineContract({
-        operationId: 'recreatePoster', method: 'POST', path: '/api/v1/assets/{assetId}/poster/recreate',
+        operationId: 'recreatePoster', method: 'POST', path: '/api/v1/assets/{asset_id}/poster/recreate',
         request: z.object({ headers, params: AssetIdParamsSchema, body: RecreateAssetPosterBodySchema }),
         response: RecreateAssetPosterResponseSchema,
     }),
     recreateAnimatedPoster: defineContract({
-        operationId: 'recreateAnimatedPoster', method: 'POST', path: '/api/v1/assets/{assetId}/animated-poster/recreate',
+        operationId: 'recreateAnimatedPoster', method: 'POST', path: '/api/v1/assets/{asset_id}/animated-poster/recreate',
         request: z.object({ headers, params: AssetIdParamsSchema, body: RecreateAssetAnimatedPosterBodySchema }),
         response: RecreateAssetAnimatedPosterResponseSchema,
     }),
     recreatePosterSeries: defineContract({
-        operationId: 'recreatePosterSeries', method: 'POST', path: '/api/v1/assets/{assetId}/poster-series/recreate',
+        operationId: 'recreatePosterSeries', method: 'POST', path: '/api/v1/assets/{asset_id}/poster-series/recreate',
         request: z.object({ headers, params: AssetIdParamsSchema, body: RecreateAssetPosterSeriesBodySchema }),
         response: RecreateAssetPosterSeriesResponseSchema,
     }),
     recreateTileSeries: defineContract({
-        operationId: 'recreateTileSeries', method: 'POST', path: '/api/v1/assets/{assetId}/tile-series/recreate',
+        operationId: 'recreateTileSeries', method: 'POST', path: '/api/v1/assets/{asset_id}/tile-series/recreate',
         request: z.object({ headers, params: AssetIdParamsSchema, body: RecreateAssetTileSeriesBodySchema }),
         response: RecreateAssetTileSeriesResponseSchema,
     }),
     recreatePrevue: defineContract({
-        operationId: 'recreatePrevue', method: 'POST', path: '/api/v1/assets/{assetId}/prevue/recreate',
+        operationId: 'recreatePrevue', method: 'POST', path: '/api/v1/assets/{asset_id}/prevue/recreate',
         request: z.object({ headers, params: AssetIdParamsSchema, body: RecreateAssetPrevueBodySchema }),
         response: RecreateAssetPrevueResponseSchema,
     }),

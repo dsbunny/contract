@@ -120,7 +120,7 @@ export const canvasDbContracts = {
         },
     }),
     get: defineCanvasContract({
-        method: 'GET', path: '/api/v1/canvases/{canvasId}', operationId: 'getCanvas', summary: 'Get a canvas.',
+        method: 'GET', path: '/api/v1/canvases/{canvas_id}', operationId: 'getCanvas', summary: 'Get a canvas.',
         scopes: ['api:read'], status: 200, input: z.object({ headers, params: CanvasIdParamsSchema }),
         output: output(GetCanvasResponseSchema, 200, true),
         requestError: error('E2078', 400, 'Bad request while fetching canvas'),
@@ -136,7 +136,7 @@ export const canvasDbContracts = {
         },
     }),
     delete: defineCanvasContract({
-        method: 'DELETE', path: '/api/v1/canvases/{canvasId}', operationId: 'deleteCanvas', summary: 'Delete a canvas.',
+        method: 'DELETE', path: '/api/v1/canvases/{canvas_id}', operationId: 'deleteCanvas', summary: 'Delete a canvas.',
         scopes: ['api:write'], status: 204, input: z.object({ headers, params: CanvasIdParamsSchema }),
         output: output(z.void(), 204),
         requestError: error('E2027', 400, 'Bad request while deleting canvas'),
@@ -152,7 +152,7 @@ export const canvasDbContracts = {
         },
     }),
     patch: defineCanvasContract({
-        method: 'PATCH', path: '/api/v1/canvases/{canvasId}', operationId: 'patchCanvas', summary: 'Patch a canvas.',
+        method: 'PATCH', path: '/api/v1/canvases/{canvas_id}', operationId: 'patchCanvas', summary: 'Patch a canvas.',
         scopes: ['api:write'], status: 200, input: z.object({ headers, params: CanvasIdParamsSchema, body: PatchCanvasBodySchema }),
         output: output(PatchCanvasResponseSchema, 200),
         requestError: error('E2021', 400, 'Bad request while patching canvas'),

@@ -72,7 +72,7 @@ export declare const canvasDbContracts: {
             max_results: z.ZodOptional<z.ZodString>;
             next_token: z.ZodOptional<z.ZodString>;
             q: z.ZodOptional<z.ZodString>;
-            id: z.ZodOptional<z.ZodCodec<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>, z.ZodArray<z.ZodString>>>;
+            canvas_id: z.ZodOptional<z.ZodCodec<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>, z.ZodArray<z.ZodString>>>;
             tags: z.ZodOptional<z.ZodCodec<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>, z.ZodArray<z.ZodString>>>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodObject<{
@@ -109,7 +109,7 @@ export declare const canvasDbContracts: {
                     max_results: z.ZodOptional<z.ZodString>;
                     next_token: z.ZodOptional<z.ZodString>;
                     q: z.ZodOptional<z.ZodString>;
-                    id: z.ZodOptional<z.ZodCodec<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>, z.ZodArray<z.ZodString>>>;
+                    canvas_id: z.ZodOptional<z.ZodCodec<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>, z.ZodArray<z.ZodString>>>;
                     tags: z.ZodOptional<z.ZodCodec<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>, z.ZodArray<z.ZodString>>>;
                 }, z.core.$strip>;
             }, z.core.$strip>;
@@ -288,7 +288,7 @@ export declare const canvasDbContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            canvasId: z.ZodString;
+            canvas_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodObject<{
         status: z.ZodLiteral<204>;
@@ -317,7 +317,7 @@ export declare const canvasDbContracts: {
                     'if-unmodified-since': z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
                 params: z.ZodObject<{
-                    canvasId: z.ZodString;
+                    canvas_id: z.ZodString;
                 }, z.core.$strip>;
             }, z.core.$strip>;
             outputSchema: z.ZodObject<{
@@ -365,7 +365,7 @@ export declare const canvasDbContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            canvasId: z.ZodString;
+            canvas_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodObject<{
         status: z.ZodLiteral<204>;
@@ -394,7 +394,7 @@ export declare const canvasDbContracts: {
                     'if-unmodified-since': z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
                 params: z.ZodObject<{
-                    canvasId: z.ZodString;
+                    canvas_id: z.ZodString;
                 }, z.core.$strip>;
             }, z.core.$strip>;
             outputSchema: z.ZodObject<{
@@ -442,7 +442,7 @@ export declare const canvasDbContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            canvasId: z.ZodString;
+            canvas_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"PatchCanvasRequest">;
@@ -499,7 +499,7 @@ export declare const canvasDbContracts: {
                     'if-unmodified-since': z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
                 params: z.ZodObject<{
-                    canvasId: z.ZodString;
+                    canvas_id: z.ZodString;
                 }, z.core.$strip>;
                 body: z.ZodObject<{
                     '@type': z.ZodLiteral<"PatchCanvasRequest">;

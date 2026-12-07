@@ -58,7 +58,7 @@ export declare const transcoderOneContracts: {
     };
     getJobs: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         query: z.ZodObject<{
-            id: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            job_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodObject<{
         status: z.ZodLiteral<200 | 202>;
@@ -280,7 +280,7 @@ export declare const transcoderOneContracts: {
             status: z.ZodLiteral<"created">;
             progress: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"TranscodeProgress">;
-                lengthComputable: z.ZodBoolean;
+                length_computable: z.ZodBoolean;
                 loaded: z.ZodNumber;
                 total: z.ZodNullable<z.ZodNumber>;
             }, z.core.$strip>>;

@@ -64,7 +64,7 @@ export declare const viewportAgentContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            viewportId: z.ZodString;
+            viewport_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodUnion<readonly [z.ZodObject<{
         status: z.ZodLiteral<200>;

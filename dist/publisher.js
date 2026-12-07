@@ -69,7 +69,7 @@ export const publisherContracts = {
         validation: error('E2114', 500, 'Internal validation error while querying publisher jobs'),
     }),
     recipe: definePublisherContract({
-        method: 'GET', path: '/api/v1/recipes/{recipeId}', operationId: 'getRecipe',
+        method: 'GET', path: '/api/v1/recipes/{recipe_id}', operationId: 'getRecipe',
         input: z.object({ params: PublisherRecipeIdParamsSchema }), body: GetRecipeResponseSchema, tenant: true,
         request: error('E2102', 400, 'Invalid recipe ID'),
         response: error('E2112', 502, 'Invalid response while retrieving the recipe template'),

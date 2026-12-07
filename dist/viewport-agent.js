@@ -30,7 +30,7 @@ const routeErrors = {
 export const viewportAgentContracts = {
     ping: definePingContract(ViewportAgentPingResponseSchema, 'E2025'),
     screenshot: oc.$meta({ routeErrors }).route({
-        method: 'GET', path: '/api/v1/viewports/{viewportId}/screenshot',
+        method: 'GET', path: '/api/v1/viewports/{viewport_id}/screenshot',
         operationId: 'getScreenshot', summary: 'Get a viewport screenshot.',
         inputStructure: 'detailed', outputStructure: 'detailed',
         spec: current => ({ ...current, responses: {

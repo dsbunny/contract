@@ -213,7 +213,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
         query: z.ZodObject<{
             projection: z.ZodOptional<z.ZodArray<z.ZodString>>;
@@ -351,7 +351,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"UpdateAgentRequest">;
@@ -495,7 +495,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"PatchAgentRequest">;
@@ -658,7 +658,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -779,7 +779,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -842,7 +842,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"UpdateAgentStateRequest">;
@@ -917,7 +917,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"PatchAgentStateRequest">;
@@ -1008,7 +1008,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -1071,7 +1071,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -1134,8 +1134,7 @@ export declare const rmmAdminContracts: {
             next_token: z.ZodOptional<z.ZodString>;
             sort_by: z.ZodOptional<z.ZodString>;
             sort_dir: z.ZodOptional<z.ZodString>;
-            id: z.ZodOptional<z.ZodArray<z.ZodString>>;
-            deviceId: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            device_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
             q: z.ZodOptional<z.ZodString>;
             tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
             status: z.ZodOptional<z.ZodString>;
@@ -1460,7 +1459,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            deviceId: z.ZodString;
+            device_id: z.ZodString;
         }, z.core.$strip>;
         query: z.ZodObject<{
             projection: z.ZodOptional<z.ZodArray<z.ZodString>>;
@@ -1786,7 +1785,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            deviceId: z.ZodString;
+            device_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -1821,7 +1820,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            deviceId: z.ZodString;
+            device_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"PatchDeviceRequest">;
@@ -2072,7 +2071,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            deviceId: z.ZodString;
+            device_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -2191,7 +2190,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            deviceId: z.ZodString;
+            device_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -2256,7 +2255,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            deviceId: z.ZodString;
+            device_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"UpdateDeviceStateRequest">;
@@ -2334,7 +2333,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            deviceId: z.ZodString;
+            device_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"PatchDeviceStateRequest">;
@@ -2427,7 +2426,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            deviceId: z.ZodString;
+            device_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -2492,7 +2491,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            deviceId: z.ZodString;
+            device_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -2637,7 +2636,7 @@ export declare const rmmAdminContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            deviceId: z.ZodString;
+            device_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"CreateDeviceAgentRequest">;
@@ -2814,7 +2813,7 @@ export declare const rmmContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -2877,7 +2876,7 @@ export declare const rmmContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
         query: z.ZodObject<{
             token: z.ZodString;
@@ -3012,7 +3011,7 @@ export declare const rmmContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"UpdateAgentStateRequest">;
@@ -3087,7 +3086,7 @@ export declare const rmmContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"PatchAgentStateRequest">;
@@ -3178,7 +3177,7 @@ export declare const rmmContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"UpdateAgentStatusRequest">;
@@ -3247,7 +3246,7 @@ export declare const rmmContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            agentId: z.ZodString;
+            agent_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"PatchAgentStatusRequest">;

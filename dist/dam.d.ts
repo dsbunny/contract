@@ -19,15 +19,15 @@ declare const damUploadContracts: {
         status: number;
         body?: {
             '@type': "CreateUploadResponse";
-            uploadId: string;
-            assetName: string;
+            upload_id: string;
+            asset_name: string;
         } | undefined;
     }, unknown, z.core.$ZodTypeInternals<{
         status: number;
         body?: {
             '@type': "CreateUploadResponse";
-            uploadId: string;
-            assetName: string;
+            upload_id: string;
+            asset_name: string;
         } | undefined;
     }, unknown>>, Record<string, {
         code: string;
@@ -56,7 +56,7 @@ declare const damUploadContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"CreateUploadVersionRequest">;
@@ -66,15 +66,15 @@ declare const damUploadContracts: {
         status: number;
         body?: {
             '@type': "CreateUploadVersionResponse";
-            uploadId: string;
-            assetName: string;
+            upload_id: string;
+            asset_name: string;
         } | undefined;
     }, unknown, z.core.$ZodTypeInternals<{
         status: number;
         body?: {
             '@type': "CreateUploadVersionResponse";
-            uploadId: string;
-            assetName: string;
+            upload_id: string;
+            asset_name: string;
         } | undefined;
     }, unknown>>, Record<string, {
         code: string;
@@ -103,11 +103,11 @@ declare const damUploadContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            uploadId: z.ZodString;
+            upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"CreateUploadUrlRequest">;
-            partNumber: z.ZodNumber;
+            part_number: z.ZodNumber;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -156,12 +156,12 @@ declare const damUploadContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            uploadId: z.ZodString;
+            upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"UploadPartRequest">;
-            partNumber: z.ZodNumber;
-            ETag: z.ZodString;
+            part_number: z.ZodNumber;
+            etag: z.ZodString;
             size: z.ZodNumber;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
@@ -201,7 +201,7 @@ declare const damUploadContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            uploadId: z.ZodString;
+            upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"PatchUploadRequest">;
@@ -890,7 +890,7 @@ declare const damUploadContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            uploadId: z.ZodString;
+            upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
             '@type': z.ZodLiteral<"UploadCompleteRequest">;
@@ -932,25 +932,25 @@ declare const damUploadContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         query: z.ZodObject<{
-            uploadId: z.ZodArray<z.ZodString>;
+            upload_id: z.ZodArray<z.ZodString>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
         body?: {
             '@type': "UploadPollResponse";
-            itemsDone: string[];
-            itemsFailed: string[];
-            itemsRejected: string[];
-            itemsProgress: string[];
+            items_done: string[];
+            items_failed: string[];
+            items_rejected: string[];
+            items_progress: string[];
         } | undefined;
     }, unknown, z.core.$ZodTypeInternals<{
         status: number;
         body?: {
             '@type': "UploadPollResponse";
-            itemsDone: string[];
-            itemsFailed: string[];
-            itemsRejected: string[];
-            itemsProgress: string[];
+            items_done: string[];
+            items_failed: string[];
+            items_rejected: string[];
+            items_progress: string[];
         } | undefined;
     }, unknown>>, Record<string, {
         code: string;
@@ -979,7 +979,7 @@ declare const damUploadContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            uploadId: z.ZodString;
+            upload_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -1640,7 +1640,7 @@ declare const damUploadContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         query: z.ZodObject<{
-            id: z.ZodArray<z.ZodString>;
+            upload_id: z.ZodArray<z.ZodString>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -2313,7 +2313,7 @@ declare const damAssetQueryContracts: {
             next_token: z.ZodOptional<z.ZodString>;
             q: z.ZodOptional<z.ZodString>;
             tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-            id: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            asset_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -7054,7 +7054,7 @@ declare const damAssetQueryContracts: {
             next_token: z.ZodOptional<z.ZodString>;
             q: z.ZodOptional<z.ZodString>;
             tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-            id: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            asset_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -11873,7 +11873,7 @@ declare const damAssetMutationContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         query: z.ZodObject<{
             projection: z.ZodOptional<z.ZodArray<z.ZodString>>;
@@ -16607,7 +16607,7 @@ declare const damAssetMutationContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -16642,8 +16642,8 @@ declare const damAssetMutationContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
-            versionNumber: z.ZodString;
+            asset_id: z.ZodString;
+            version_number: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -16678,8 +16678,8 @@ declare const damAssetMutationContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
-            derivedAssetId: z.ZodUUID;
+            asset_id: z.ZodString;
+            derived_asset_id: z.ZodUUID;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -16714,7 +16714,7 @@ declare const damAssetMutationContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
             '@type': z.ZodLiteral<"RecoverAssetRequest">;
@@ -21448,7 +21448,7 @@ declare const damAssetMutationContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"PatchAssetRequest">;
@@ -26209,7 +26209,7 @@ declare const damAssetMediaContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -27938,7 +27938,7 @@ declare const damAssetMediaContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"FindDerivedAssetRequest">;
@@ -27998,7 +27998,7 @@ declare const damAssetMediaContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         query: z.ZodObject<{
             version: z.ZodOptional<z.ZodString>;
@@ -28050,7 +28050,7 @@ declare const damAssetMediaContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         query: z.ZodObject<{
             quality: z.ZodString;
@@ -28104,7 +28104,7 @@ declare const damAssetMediaContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -28153,7 +28153,7 @@ declare const damAssetMediaContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         query: z.ZodObject<{
             version: z.ZodOptional<z.ZodString>;
@@ -28207,7 +28207,7 @@ declare const damAssetSaveContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            uploadId: z.ZodString;
+            upload_id: z.ZodString;
         }, z.core.$strip>;
         query: z.ZodObject<{
             projection: z.ZodString;
@@ -32944,8 +32944,8 @@ declare const damAssetSaveContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
-            uploadId: z.ZodString;
+            asset_id: z.ZodString;
+            upload_id: z.ZodString;
         }, z.core.$strip>;
         query: z.ZodObject<{
             projection: z.ZodString;
@@ -37682,8 +37682,8 @@ declare const damAssetSaveContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
-            uploadId: z.ZodString;
+            asset_id: z.ZodString;
+            upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"CreateDerivedAssetFromUploadRequest">;
@@ -39435,7 +39435,7 @@ declare const damRecreateContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
             '@type': z.ZodLiteral<"RecreateAssetMetadataRequest">;
@@ -39477,7 +39477,7 @@ declare const damRecreateContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
             '@type': z.ZodLiteral<"RecreateAssetPosterRequest">;
@@ -39519,7 +39519,7 @@ declare const damRecreateContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
             '@type': z.ZodLiteral<"RecreateAssetAnimatedPosterRequest">;
@@ -39561,7 +39561,7 @@ declare const damRecreateContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
             '@type': z.ZodLiteral<"RecreateAssetPosterSeriesRequest">;
@@ -39603,7 +39603,7 @@ declare const damRecreateContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
             '@type': z.ZodLiteral<"RecreateAssetTileSeriesRequest">;
@@ -39645,7 +39645,7 @@ declare const damRecreateContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         params: z.ZodObject<{
-            assetId: z.ZodString;
+            asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
             '@type': z.ZodLiteral<"RecreateAssetPrevueRequest">;
