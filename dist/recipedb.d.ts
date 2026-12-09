@@ -4174,7 +4174,7 @@ export declare const recipeDbContracts: {
     } & Record<never, never>>;
     createRecipe: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateRecipeRequest">;
+            '@type': z.ZodLiteral<"CreateRecipeBody">;
             client_request_token: z.ZodOptional<z.ZodString>;
             tenant_id: z.ZodUUID;
             recipe_input: z.ZodObject<{
@@ -5197,7 +5197,7 @@ export declare const recipeDbContracts: {
             playlist_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"PatchPlaylistRequest">;
+            '@type': z.ZodLiteral<"PatchPlaylistBody">;
             patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 path: z.ZodString;
                 op: z.ZodLiteral<"add">;
@@ -5827,7 +5827,7 @@ export declare const recipeDbContracts: {
     } & Record<never, never>>;
     createPlaylist: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"CreatePlaylistRequest">;
+            '@type': z.ZodLiteral<"CreatePlaylistBody">;
             client_request_token: z.ZodOptional<z.ZodString>;
             tenant_id: z.ZodUUID;
             playlist_input: z.ZodObject<{
@@ -5989,7 +5989,7 @@ export declare const recipeDbContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"QueryPlaylistByTemplateRequest">;
+            '@type': z.ZodLiteral<"QueryPlaylistByTemplateBody">;
             tenant_id: z.ZodUUID;
             playlist_template: z.ZodObject<{
                 "@type": z.ZodLiteral<"PlaylistTemplate">;

@@ -445,7 +445,7 @@ export declare const canvasDbContracts: {
             canvas_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"PatchCanvasRequest">;
+            '@type': z.ZodLiteral<"PatchCanvasBody">;
             patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 path: z.ZodString;
                 op: z.ZodLiteral<"add">;
@@ -502,7 +502,7 @@ export declare const canvasDbContracts: {
                     canvas_id: z.ZodString;
                 }, z.core.$strip>;
                 body: z.ZodObject<{
-                    '@type': z.ZodLiteral<"PatchCanvasRequest">;
+                    '@type': z.ZodLiteral<"PatchCanvasBody">;
                     patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
                         path: z.ZodString;
                         op: z.ZodLiteral<"add">;
@@ -569,7 +569,7 @@ export declare const canvasDbContracts: {
     };
     create: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateCanvasRequest">;
+            '@type': z.ZodLiteral<"CreateCanvasBody">;
             client_request_token: z.ZodOptional<z.ZodString>;
             canvas_data: z.ZodObject<{
                 "@type": z.ZodLiteral<"CanvasBase">;
@@ -641,7 +641,7 @@ export declare const canvasDbContracts: {
         '~orpc': {
             inputSchema: z.ZodObject<{
                 body: z.ZodObject<{
-                    '@type': z.ZodLiteral<"CreateCanvasRequest">;
+                    '@type': z.ZodLiteral<"CreateCanvasBody">;
                     client_request_token: z.ZodOptional<z.ZodString>;
                     canvas_data: z.ZodObject<{
                         "@type": z.ZodLiteral<"CanvasBase">;

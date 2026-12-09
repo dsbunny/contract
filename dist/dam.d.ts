@@ -10,7 +10,7 @@ declare const damUploadContracts: {
             'if-unmodified-since': z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateUploadRequest">;
+            '@type': z.ZodLiteral<"CreateUploadBody">;
             client_request_token: z.ZodOptional<z.ZodString>;
             filename: z.ZodString;
             user_tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
@@ -60,7 +60,7 @@ declare const damUploadContracts: {
             asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateUploadVersionRequest">;
+            '@type': z.ZodLiteral<"CreateUploadVersionBody">;
             client_request_token: z.ZodOptional<z.ZodString>;
             filename: z.ZodString;
         }, z.core.$strip>;
@@ -108,7 +108,7 @@ declare const damUploadContracts: {
             upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateUploadUrlRequest">;
+            '@type': z.ZodLiteral<"CreateUploadUrlBody">;
             part_number: z.ZodNumber;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
@@ -204,7 +204,7 @@ declare const damUploadContracts: {
             upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"AdoptCompletedUploadRequest">;
+            '@type': z.ZodLiteral<"AdoptCompletedUploadBody">;
             file: z.ZodObject<{
                 "@type": z.ZodLiteral<"FileStatAndChecksums">;
                 s3_filename: z.ZodString;
@@ -264,7 +264,7 @@ declare const damUploadContracts: {
             upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"UploadPartRequest">;
+            '@type': z.ZodLiteral<"UploadPartBody">;
             part_number: z.ZodNumber;
             etag: z.ZodString;
             size: z.ZodNumber;
@@ -309,7 +309,7 @@ declare const damUploadContracts: {
             upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"PatchUploadRequest">;
+            '@type': z.ZodLiteral<"PatchUploadBody">;
             patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 path: z.ZodString;
                 op: z.ZodLiteral<"add">;
@@ -1068,7 +1068,7 @@ declare const damUploadContracts: {
             upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
-            '@type': z.ZodLiteral<"UploadCompleteRequest">;
+            '@type': z.ZodLiteral<"UploadCompleteBody">;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -18652,7 +18652,7 @@ declare const damAssetMutationContracts: {
             asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
-            '@type': z.ZodLiteral<"RecoverAssetRequest">;
+            '@type': z.ZodLiteral<"RecoverAssetBody">;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -23926,7 +23926,7 @@ declare const damAssetMutationContracts: {
             asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"PatchAssetRequest">;
+            '@type': z.ZodLiteral<"PatchAssetBody">;
             patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 path: z.ZodString;
                 op: z.ZodLiteral<"add">;
@@ -31016,7 +31016,7 @@ declare const damAssetMediaContracts: {
             asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"FindDerivedAssetRequest">;
+            '@type': z.ZodLiteral<"FindDerivedAssetBody">;
             content_type: z.ZodString;
             filters: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"TranscoderThreeFilter">;
@@ -31288,7 +31288,7 @@ declare const damAssetSaveContracts: {
             projection: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateAssetFromUploadRequest">;
+            '@type': z.ZodLiteral<"CreateAssetFromUploadBody">;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -36566,7 +36566,7 @@ declare const damAssetSaveContracts: {
             projection: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateAssetFromUploadVersionRequest">;
+            '@type': z.ZodLiteral<"CreateAssetFromUploadVersionBody">;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -41841,7 +41841,7 @@ declare const damAssetSaveContracts: {
             upload_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateDerivedAssetFromUploadRequest">;
+            '@type': z.ZodLiteral<"CreateDerivedAssetFromUploadBody">;
             source_version: z.ZodNumber;
             content_type: z.ZodString;
             filters: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodObject<{
@@ -43653,7 +43653,7 @@ declare const damRecreateContracts: {
             asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
-            '@type': z.ZodLiteral<"RecreateAssetMetadataRequest">;
+            '@type': z.ZodLiteral<"RecreateAssetMetadataBody">;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -43695,7 +43695,7 @@ declare const damRecreateContracts: {
             asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
-            '@type': z.ZodLiteral<"RecreateAssetPosterRequest">;
+            '@type': z.ZodLiteral<"RecreateAssetPosterBody">;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -43737,7 +43737,7 @@ declare const damRecreateContracts: {
             asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
-            '@type': z.ZodLiteral<"RecreateAssetAnimatedPosterRequest">;
+            '@type': z.ZodLiteral<"RecreateAssetAnimatedPosterBody">;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -43779,7 +43779,7 @@ declare const damRecreateContracts: {
             asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
-            '@type': z.ZodLiteral<"RecreateAssetPosterSeriesRequest">;
+            '@type': z.ZodLiteral<"RecreateAssetPosterSeriesBody">;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -43821,7 +43821,7 @@ declare const damRecreateContracts: {
             asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
-            '@type': z.ZodLiteral<"RecreateAssetTileSeriesRequest">;
+            '@type': z.ZodLiteral<"RecreateAssetTileSeriesBody">;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodType<{
         status: number;
@@ -43863,7 +43863,7 @@ declare const damRecreateContracts: {
             asset_id: z.ZodString;
         }, z.core.$strip>;
         body: z.ZodOptional<z.ZodObject<{
-            '@type': z.ZodLiteral<"RecreateAssetPrevueRequest">;
+            '@type': z.ZodLiteral<"RecreateAssetPrevueBody">;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodType<{
         status: number;

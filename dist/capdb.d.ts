@@ -58,7 +58,7 @@ export declare const capDbContracts: {
     };
     createVideo: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateVideoCapabilityRequest">;
+            '@type': z.ZodLiteral<"CreateVideoCapabilityBody">;
             video_capabilities: z.ZodArray<z.ZodObject<{
                 mime_subtype: z.ZodString;
                 is_supported: z.ZodBoolean;
@@ -112,7 +112,7 @@ export declare const capDbContracts: {
     } & Record<never, never>>;
     createAudio: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateAudioCapabilityRequest">;
+            '@type': z.ZodLiteral<"CreateAudioCapabilityBody">;
             audio_capabilities: z.ZodArray<z.ZodObject<{
                 mime_subtype: z.ZodString;
                 is_supported: z.ZodBoolean;
@@ -165,7 +165,7 @@ export declare const capDbContracts: {
     } & Record<never, never>>;
     createImage: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         body: z.ZodObject<{
-            '@type': z.ZodLiteral<"CreateImageCapabilityRequest">;
+            '@type': z.ZodLiteral<"CreateImageCapabilityBody">;
             image_capabilities: z.ZodArray<z.ZodObject<{
                 mime_subtype: z.ZodString;
                 is_supported: z.ZodBoolean;
