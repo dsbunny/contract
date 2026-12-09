@@ -12,6 +12,7 @@ import {
 	CreateAssetFromUploadQuerySchema, CreateAssetFromUploadVersionQuerySchema,
 	CreateUploadBodySchema, CreateUploadResponseSchema, CreateUploadVersionBodySchema,
 	CreateUploadVersionResponseSchema, CreateUploadUrlBodySchema, CreateUploadUrlResponseSchema,
+	CreateExternalUploadCallbacksResponseSchema, AdoptCompletedUploadBodySchema, AdoptCompletedUploadResponseSchema,
 	PatchUploadBodySchema, PatchUploadResponseSchema, UploadCompleteBodySchema,
 	UploadCompleteResponseSchema, UploadPartBodySchema, UploadPartResponseSchema, UploadPollResponseSchema,
 	CreateAssetFromUploadBodySchema, CreateAssetFromUploadResponseSchema,
@@ -39,6 +40,7 @@ const headers = z.object({
 
 const statuses: Partial<Record<keyof typeof damRouteErrors, 201 | 202 | 204>> = {
 	uploadInit: 201, uploadVersionInit: 201, uploadUrl: 201, registerPart: 202,
+	externalUploadCallbacks: 201,
 	completeUpload: 201, saveAsset: 201, saveAssetVersion: 201, saveDerivedAsset: 201,
 	deleteAsset: 204, deleteAssetVersion: 204, deleteDerivedAsset: 204,
 	recreateMetadata: 202, recreatePoster: 202, recreateAnimatedPoster: 202,
@@ -129,6 +131,16 @@ const damUploadContracts = {
 		operationId: 'uploadUrl', method: 'POST', path: '/api/v1/upload/{upload_id}/generate-url',
 		request: z.object({ headers, params: UploadIdParamsSchema, body: CreateUploadUrlBodySchema }),
 		response: CreateUploadUrlResponseSchema,
+	}),
+	externalUploadCallbacks: defineContract({
+		operationId: 'externalUploadCallbacks', method: 'POST', path: '/api/v1/upload/{upload_id}/external-callbacks',
+		request: z.object({ headers, params: UploadIdParamsSchema }),
+		response: CreateExternalUploadCallbacksResponseSchema,
+	}),
+	adoptCompletedUpload: defineContract({
+		operationId: 'adoptCompletedUpload', method: 'POST', path: '/api/v1/upload/{upload_id}/adopt-completed',
+		request: z.object({ headers, params: UploadIdParamsSchema, body: AdoptCompletedUploadBodySchema }),
+		response: AdoptCompletedUploadResponseSchema,
 	}),
 	registerPart: defineContract({
 		operationId: 'registerPart', method: 'POST', path: '/api/v1/upload/{upload_id}/register-part',

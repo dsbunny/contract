@@ -816,6 +816,11 @@ export declare const rmmAdminRouteErrors: {
                 readonly code: "E3054";
                 readonly message: "Precondition failed";
             };
+            readonly IdempotencyConflictError: {
+                readonly status: 409;
+                readonly code: "E3220";
+                readonly message: "Client request token conflicts with a different or in-progress request.";
+            };
             readonly RmmBadGatewayError: {
                 readonly status: 502;
                 readonly code: "E3187";

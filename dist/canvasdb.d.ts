@@ -570,6 +570,7 @@ export declare const canvasDbContracts: {
     create: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"CreateCanvasRequest">;
+            client_request_token: z.ZodOptional<z.ZodString>;
             canvas_data: z.ZodObject<{
                 "@type": z.ZodLiteral<"CanvasBase">;
                 name: z.ZodString;
@@ -641,6 +642,7 @@ export declare const canvasDbContracts: {
             inputSchema: z.ZodObject<{
                 body: z.ZodObject<{
                     '@type': z.ZodLiteral<"CreateCanvasRequest">;
+                    client_request_token: z.ZodOptional<z.ZodString>;
                     canvas_data: z.ZodObject<{
                         "@type": z.ZodLiteral<"CanvasBase">;
                         name: z.ZodString;

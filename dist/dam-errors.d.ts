@@ -1197,6 +1197,102 @@ export declare const damRouteErrors: {
             };
         };
     };
+    externalUploadCallbacks: {
+        default: {
+            code: string;
+            status: number;
+            message: string;
+        };
+        request: {
+            UploadBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        response: {
+            UploadBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        byName: {
+            UploadBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadForbiddenError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadGoneError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadNotFoundError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+    };
+    adoptCompletedUpload: {
+        default: {
+            code: string;
+            status: number;
+            message: string;
+        };
+        request: {
+            UploadBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        response: {
+            UploadBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+        byName: {
+            UploadBadGatewayError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadBadRequestError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadForbiddenError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadGoneError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+            UploadNotFoundError: {
+                code: string;
+                status: number;
+                message: string;
+            };
+        };
+    };
     registerPart: {
         default: {
             code: string;

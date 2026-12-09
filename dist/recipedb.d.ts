@@ -4175,6 +4175,7 @@ export declare const recipeDbContracts: {
     createRecipe: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"CreateRecipeRequest">;
+            client_request_token: z.ZodOptional<z.ZodString>;
             tenant_id: z.ZodUUID;
             recipe_input: z.ZodObject<{
                 transition: z.ZodObject<{
@@ -5827,6 +5828,7 @@ export declare const recipeDbContracts: {
     createPlaylist: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"CreatePlaylistRequest">;
+            client_request_token: z.ZodOptional<z.ZodString>;
             tenant_id: z.ZodUUID;
             playlist_input: z.ZodObject<{
                 name: z.ZodString;

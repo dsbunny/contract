@@ -208,6 +208,7 @@ export const canvasDbContracts = {
 		byName: {
 			CanvasDbBadGatewayError: error('E2083', 502, 'Bad gateway error while registering canvas'),
 			CanvasDbNotFoundError: error('E2020', 404, 'Canvas not found'),
+			IdempotencyConflictError: error('E2095', 409, 'Client request token conflicts with a different or in-progress request.'),
 			ZodError: error('E2003', 500, 'Internal server error while registering canvas'),
 		},
 	}),

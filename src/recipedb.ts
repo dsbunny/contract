@@ -128,7 +128,7 @@ export const recipeDbContracts = {
 		request: error('E2032', 400, 'Invalid recipe input or output data.'),
 		response: error('E2087', 502, 'Bad gateway error while creating recipes.'),
 		defaultError: error('E2002', 500, 'An error occurred while creating recipes.'),
-		byName: { RecipeDbConflictError: error('E2030', 409, 'Recipe data conflicts with an existing publish ID.'), ZodError: error('E2001', 400, 'Invalid recipe input or output data.') },
+		byName: { IdempotencyConflictError: error('E2111', 409, 'Client request token conflicts with a different or in-progress request.'), RecipeDbConflictError: error('E2030', 409, 'Recipe data conflicts with an existing publish ID.'), ZodError: error('E2001', 400, 'Invalid recipe input or output data.') },
 	}),
 	suggestPlaylist: defineRecipeContract({
 		method: 'GET', path: '/api/v3/playlists/suggest', operationId: 'suggestPlaylist',
@@ -192,7 +192,7 @@ export const recipeDbContracts = {
 		request: error('E2061', 400, 'Invalid playlist input.'),
 		response: error('E2094', 502, 'Bad gateway error while creating playlist.'),
 		defaultError: error('E2063', 500, 'An error occurred while creating playlist.'),
-		byName: { RecipeDbConflictError: error('E2062', 409, 'A playlist with this ID already exists.'), ZodError: error('E2060', 400, 'Invalid playlist data.') },
+		byName: { IdempotencyConflictError: error('E2112', 409, 'Client request token conflicts with a different or in-progress request.'), RecipeDbConflictError: error('E2062', 409, 'A playlist with this ID already exists.'), ZodError: error('E2060', 400, 'Invalid playlist data.') },
 	}),
 	queryPlaylistByTemplate: defineRecipeContract({
 		method: 'POST', path: '/api/v1/playlists/query-by-template', operationId: 'queryPlaylistByTemplate', scope: 'api:read',

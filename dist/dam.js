@@ -3,13 +3,14 @@ import { oc } from '@orpc/contract';
 import * as z from 'zod';
 import { ErrorResponseSchema } from '@dsbunny/error-schema';
 import { damRouteErrors } from './dam-errors.js';
-import { UploadIdParamsSchema, AssetIdParamsSchema, AssetVersionParamsSchema, AssetUploadParamsSchema, GetAssetQuerySchema, PollUploadQuerySchema, ListUploadsQuerySchema, ListAssetsQuerySchema, ListDeletedAssetsQuerySchema, GetAssetSuggestionsQuerySchema, GetAssetAvailabilityQuerySchema, GetAssetDownloadLocationQuerySchema, ListAssetPostersQuerySchema, GetAssetThumbnailQuerySchema, CreateAssetFromUploadQuerySchema, CreateAssetFromUploadVersionQuerySchema, CreateUploadBodySchema, CreateUploadResponseSchema, CreateUploadVersionBodySchema, CreateUploadVersionResponseSchema, CreateUploadUrlBodySchema, CreateUploadUrlResponseSchema, PatchUploadBodySchema, PatchUploadResponseSchema, UploadCompleteBodySchema, UploadCompleteResponseSchema, UploadPartBodySchema, UploadPartResponseSchema, UploadPollResponseSchema, CreateAssetFromUploadBodySchema, CreateAssetFromUploadResponseSchema, CreateAssetFromUploadVersionBodySchema, CreateAssetFromUploadVersionResponseSchema, CreateDerivedAssetFromUploadBodySchema, CreateDerivedAssetFromUploadResponseSchema, GetAssetPosterResponseSchema, GetAssetResponseSchema, GetAssetSuggestionsResponseSchema, GetAssetAvailabilityResponseSchema, GetAssetThumbnailResponseSchema, ListAssetPostersResponseSchema, ListAssetsResponseSchema, GetAssetDownloadLocationResponseSchema, RecoverAssetResponseSchema, RecoverAssetBodySchema, PatchAssetResponseSchema, PatchAssetBodySchema, DamPingResponseSchema, RecreateAssetMetadataBodySchema, RecreateAssetMetadataResponseSchema, RecreateAssetAnimatedPosterBodySchema, RecreateAssetAnimatedPosterResponseSchema, RecreateAssetPosterSeriesBodySchema, RecreateAssetPosterSeriesResponseSchema, RecreateAssetTileSeriesBodySchema, RecreateAssetTileSeriesResponseSchema, RecreateAssetPrevueBodySchema, RecreateAssetPrevueResponseSchema, RecreateAssetPosterBodySchema, RecreateAssetPosterResponseSchema, GetUploadResponseSchema, ListUploadsResponseSchema, DerivedAssetParamsSchema, ListDerivedAssetsResponseSchema, FindDerivedAssetBodySchema, FindDerivedAssetResponseSchema, } from '@dsbunny/dam-schema';
+import { UploadIdParamsSchema, AssetIdParamsSchema, AssetVersionParamsSchema, AssetUploadParamsSchema, GetAssetQuerySchema, PollUploadQuerySchema, ListUploadsQuerySchema, ListAssetsQuerySchema, ListDeletedAssetsQuerySchema, GetAssetSuggestionsQuerySchema, GetAssetAvailabilityQuerySchema, GetAssetDownloadLocationQuerySchema, ListAssetPostersQuerySchema, GetAssetThumbnailQuerySchema, CreateAssetFromUploadQuerySchema, CreateAssetFromUploadVersionQuerySchema, CreateUploadBodySchema, CreateUploadResponseSchema, CreateUploadVersionBodySchema, CreateUploadVersionResponseSchema, CreateUploadUrlBodySchema, CreateUploadUrlResponseSchema, CreateExternalUploadCallbacksResponseSchema, AdoptCompletedUploadBodySchema, AdoptCompletedUploadResponseSchema, PatchUploadBodySchema, PatchUploadResponseSchema, UploadCompleteBodySchema, UploadCompleteResponseSchema, UploadPartBodySchema, UploadPartResponseSchema, UploadPollResponseSchema, CreateAssetFromUploadBodySchema, CreateAssetFromUploadResponseSchema, CreateAssetFromUploadVersionBodySchema, CreateAssetFromUploadVersionResponseSchema, CreateDerivedAssetFromUploadBodySchema, CreateDerivedAssetFromUploadResponseSchema, GetAssetPosterResponseSchema, GetAssetResponseSchema, GetAssetSuggestionsResponseSchema, GetAssetAvailabilityResponseSchema, GetAssetThumbnailResponseSchema, ListAssetPostersResponseSchema, ListAssetsResponseSchema, GetAssetDownloadLocationResponseSchema, RecoverAssetResponseSchema, RecoverAssetBodySchema, PatchAssetResponseSchema, PatchAssetBodySchema, DamPingResponseSchema, RecreateAssetMetadataBodySchema, RecreateAssetMetadataResponseSchema, RecreateAssetAnimatedPosterBodySchema, RecreateAssetAnimatedPosterResponseSchema, RecreateAssetPosterSeriesBodySchema, RecreateAssetPosterSeriesResponseSchema, RecreateAssetTileSeriesBodySchema, RecreateAssetTileSeriesResponseSchema, RecreateAssetPrevueBodySchema, RecreateAssetPrevueResponseSchema, RecreateAssetPosterBodySchema, RecreateAssetPosterResponseSchema, GetUploadResponseSchema, ListUploadsResponseSchema, DerivedAssetParamsSchema, ListDerivedAssetsResponseSchema, FindDerivedAssetBodySchema, FindDerivedAssetResponseSchema, } from '@dsbunny/dam-schema';
 const headers = z.object({
     'if-match': z.string().optional(), 'if-none-match': z.string().optional(),
     'if-modified-since': z.string().optional(), 'if-unmodified-since': z.string().optional(),
 }).optional();
 const statuses = {
     uploadInit: 201, uploadVersionInit: 201, uploadUrl: 201, registerPart: 202,
+    externalUploadCallbacks: 201,
     completeUpload: 201, saveAsset: 201, saveAssetVersion: 201, saveDerivedAsset: 201,
     deleteAsset: 204, deleteAssetVersion: 204, deleteDerivedAsset: 204,
     recreateMetadata: 202, recreatePoster: 202, recreateAnimatedPoster: 202,
@@ -82,6 +83,16 @@ const damUploadContracts = {
         operationId: 'uploadUrl', method: 'POST', path: '/api/v1/upload/{upload_id}/generate-url',
         request: z.object({ headers, params: UploadIdParamsSchema, body: CreateUploadUrlBodySchema }),
         response: CreateUploadUrlResponseSchema,
+    }),
+    externalUploadCallbacks: defineContract({
+        operationId: 'externalUploadCallbacks', method: 'POST', path: '/api/v1/upload/{upload_id}/external-callbacks',
+        request: z.object({ headers, params: UploadIdParamsSchema }),
+        response: CreateExternalUploadCallbacksResponseSchema,
+    }),
+    adoptCompletedUpload: defineContract({
+        operationId: 'adoptCompletedUpload', method: 'POST', path: '/api/v1/upload/{upload_id}/adopt-completed',
+        request: z.object({ headers, params: UploadIdParamsSchema, body: AdoptCompletedUploadBodySchema }),
+        response: AdoptCompletedUploadResponseSchema,
     }),
     registerPart: defineContract({
         operationId: 'registerPart', method: 'POST', path: '/api/v1/upload/{upload_id}/register-part',

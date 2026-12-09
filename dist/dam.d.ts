@@ -11,6 +11,7 @@ declare const damUploadContracts: {
         }, z.core.$strip>>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"CreateUploadRequest">;
+            client_request_token: z.ZodOptional<z.ZodString>;
             filename: z.ZodString;
             user_tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
             system_tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
@@ -60,6 +61,7 @@ declare const damUploadContracts: {
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"CreateUploadVersionRequest">;
+            client_request_token: z.ZodOptional<z.ZodString>;
             filename: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, z.ZodType<{
@@ -128,6 +130,109 @@ declare const damUploadContracts: {
                 url: string;
                 expires: string;
             };
+        } | undefined;
+    }, unknown>>, Record<string, {
+        code: string;
+        status: number;
+        message: string;
+        data: typeof ErrorResponseSchema;
+    }>, {
+        routeErrors: {
+            default: string;
+            byName: Record<string, string>;
+            request: {
+                default: string;
+                byName: Record<string, string>;
+            };
+            response: {
+                default: string;
+                byName: Record<string, string>;
+            };
+        };
+    }>;
+    externalUploadCallbacks: ContractProcedure<z.ZodObject<{
+        headers: z.ZodOptional<z.ZodObject<{
+            'if-match': z.ZodOptional<z.ZodString>;
+            'if-none-match': z.ZodOptional<z.ZodString>;
+            'if-modified-since': z.ZodOptional<z.ZodString>;
+            'if-unmodified-since': z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+        params: z.ZodObject<{
+            upload_id: z.ZodString;
+        }, z.core.$strip>;
+    }, z.core.$strip>, z.ZodType<{
+        status: number;
+        body?: {
+            '@type': "CreateExternalUploadCallbacksResponse";
+            create_multipart_upload_url: string;
+            head_object_url: string;
+        } | undefined;
+    }, unknown, z.core.$ZodTypeInternals<{
+        status: number;
+        body?: {
+            '@type': "CreateExternalUploadCallbacksResponse";
+            create_multipart_upload_url: string;
+            head_object_url: string;
+        } | undefined;
+    }, unknown>>, Record<string, {
+        code: string;
+        status: number;
+        message: string;
+        data: typeof ErrorResponseSchema;
+    }>, {
+        routeErrors: {
+            default: string;
+            byName: Record<string, string>;
+            request: {
+                default: string;
+                byName: Record<string, string>;
+            };
+            response: {
+                default: string;
+                byName: Record<string, string>;
+            };
+        };
+    }>;
+    adoptCompletedUpload: ContractProcedure<z.ZodObject<{
+        headers: z.ZodOptional<z.ZodObject<{
+            'if-match': z.ZodOptional<z.ZodString>;
+            'if-none-match': z.ZodOptional<z.ZodString>;
+            'if-modified-since': z.ZodOptional<z.ZodString>;
+            'if-unmodified-since': z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+        params: z.ZodObject<{
+            upload_id: z.ZodString;
+        }, z.core.$strip>;
+        body: z.ZodObject<{
+            '@type': z.ZodLiteral<"AdoptCompletedUploadRequest">;
+            file: z.ZodObject<{
+                "@type": z.ZodLiteral<"FileStatAndChecksums">;
+                s3_filename: z.ZodString;
+                content_type: z.ZodString;
+                size: z.ZodNumber;
+                mtime: z.ZodString;
+                md5: z.ZodString;
+                sha256: z.ZodString;
+                s3_uri: z.ZodString;
+                s3_version_id: z.ZodString;
+                s3_etag: z.ZodString;
+                s3_parts: z.ZodArray<z.ZodObject<{
+                    "@type": z.ZodLiteral<"S3Part">;
+                    part_number: z.ZodNumber;
+                    etag: z.ZodString;
+                    size: z.ZodNumber;
+                }, z.core.$strip>>;
+            }, z.core.$strip>;
+        }, z.core.$strip>;
+    }, z.core.$strip>, z.ZodType<{
+        status: number;
+        body?: {
+            '@type': "AdoptCompletedUploadResponse";
+        } | undefined;
+    }, unknown, z.core.$ZodTypeInternals<{
+        status: number;
+        body?: {
+            '@type': "AdoptCompletedUploadResponse";
         } | undefined;
     }, unknown>>, Record<string, {
         code: string;
@@ -342,7 +447,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -364,7 +474,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -396,7 +511,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -423,7 +543,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -453,7 +578,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -475,7 +605,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -536,7 +671,12 @@ declare const damUploadContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -658,7 +798,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -680,7 +825,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -712,7 +862,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -739,7 +894,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -769,7 +929,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -791,7 +956,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -852,7 +1022,12 @@ declare const damUploadContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -1092,7 +1267,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -1114,7 +1294,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -1146,7 +1331,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -1173,7 +1363,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -1203,7 +1398,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -1225,7 +1425,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -1286,7 +1491,12 @@ declare const damUploadContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -1408,7 +1618,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -1430,7 +1645,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -1462,7 +1682,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -1489,7 +1714,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -1519,7 +1749,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -1541,7 +1776,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -1602,7 +1842,12 @@ declare const damUploadContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -1753,7 +1998,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -1775,7 +2025,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -1807,7 +2062,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -1834,7 +2094,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -1864,7 +2129,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -1886,7 +2156,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -1947,7 +2222,12 @@ declare const damUploadContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -2070,7 +2350,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -2092,7 +2377,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -2124,7 +2414,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -2151,7 +2446,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -2181,7 +2481,12 @@ declare const damUploadContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -2203,7 +2508,12 @@ declare const damUploadContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -2264,7 +2574,12 @@ declare const damUploadContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -2334,7 +2649,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -2364,7 +2684,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -2894,7 +3219,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -2997,7 +3327,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -3109,7 +3444,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -3132,7 +3472,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -3184,7 +3529,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -3206,7 +3556,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -3238,7 +3593,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -3265,7 +3625,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -3295,7 +3660,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -3317,7 +3687,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -3378,7 +3753,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -3400,7 +3780,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -3432,7 +3817,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -3459,7 +3849,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -3489,7 +3884,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -3511,7 +3911,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -3572,7 +3977,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -3594,7 +4004,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -3626,7 +4041,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -3653,7 +4073,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -3683,7 +4108,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -3705,7 +4135,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -3766,7 +4201,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -3788,7 +4228,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -3820,7 +4265,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -3847,7 +4297,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -3877,7 +4332,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -3899,7 +4359,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -3960,7 +4425,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -3982,7 +4452,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -4014,7 +4489,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -4041,7 +4521,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -4071,7 +4556,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -4093,7 +4583,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -4154,7 +4649,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -4176,7 +4676,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -4208,7 +4713,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -4235,7 +4745,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -4265,7 +4780,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -4287,7 +4807,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -4330,7 +4855,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -4344,7 +4874,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -4367,7 +4902,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -4407,7 +4947,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -4435,7 +4980,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -4466,7 +5016,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -4489,7 +5044,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -4524,7 +5084,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -4564,7 +5129,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -4592,7 +5162,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -4624,7 +5199,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -4647,7 +5227,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -4686,7 +5271,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -4716,7 +5306,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -5246,7 +5841,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -5349,7 +5949,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -5461,7 +6066,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -5484,7 +6094,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -5536,7 +6151,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -5558,7 +6178,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -5590,7 +6215,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -5617,7 +6247,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -5647,7 +6282,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -5669,7 +6309,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -5730,7 +6375,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -5752,7 +6402,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -5784,7 +6439,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -5811,7 +6471,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -5841,7 +6506,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -5863,7 +6533,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -5924,7 +6599,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -5946,7 +6626,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -5978,7 +6663,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -6005,7 +6695,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -6035,7 +6730,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -6057,7 +6757,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -6118,7 +6823,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -6140,7 +6850,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -6172,7 +6887,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -6199,7 +6919,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -6229,7 +6954,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -6251,7 +6981,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -6312,7 +7047,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -6334,7 +7074,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -6366,7 +7111,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -6393,7 +7143,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -6423,7 +7178,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -6445,7 +7205,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -6506,7 +7271,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -6528,7 +7298,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -6560,7 +7335,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -6587,7 +7367,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -6617,7 +7402,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -6639,7 +7429,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -6682,7 +7477,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -6696,7 +7496,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -6719,7 +7524,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -6759,7 +7569,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -6787,7 +7602,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -6818,7 +7638,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -6841,7 +7666,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -6876,7 +7706,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -6916,7 +7751,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -6944,7 +7784,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -6976,7 +7821,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -6999,7 +7849,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -7075,7 +7930,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -7105,7 +7965,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -7635,7 +8500,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -7738,7 +8608,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -7850,7 +8725,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -7873,7 +8753,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -7925,7 +8810,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -7947,7 +8837,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -7979,7 +8874,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -8006,7 +8906,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -8036,7 +8941,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -8058,7 +8968,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -8119,7 +9034,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -8141,7 +9061,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -8173,7 +9098,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -8200,7 +9130,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -8230,7 +9165,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -8252,7 +9192,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -8313,7 +9258,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -8335,7 +9285,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -8367,7 +9322,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -8394,7 +9354,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -8424,7 +9389,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -8446,7 +9416,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -8507,7 +9482,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -8529,7 +9509,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -8561,7 +9546,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -8588,7 +9578,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -8618,7 +9613,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -8640,7 +9640,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -8701,7 +9706,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -8723,7 +9733,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -8755,7 +9770,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -8782,7 +9802,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -8812,7 +9837,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -8834,7 +9864,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -8895,7 +9930,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -8917,7 +9957,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -8949,7 +9994,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -8976,7 +10026,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -9006,7 +10061,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -9028,7 +10088,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -9071,7 +10136,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -9085,7 +10155,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -9108,7 +10183,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -9148,7 +10228,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -9176,7 +10261,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -9207,7 +10297,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -9230,7 +10325,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -9265,7 +10365,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -9305,7 +10410,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -9333,7 +10443,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -9365,7 +10480,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -9388,7 +10508,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -9427,7 +10552,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -9457,7 +10587,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -9987,7 +11122,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -10090,7 +11230,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -10202,7 +11347,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -10225,7 +11375,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -10277,7 +11432,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -10299,7 +11459,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -10331,7 +11496,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -10358,7 +11528,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -10388,7 +11563,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -10410,7 +11590,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -10471,7 +11656,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -10493,7 +11683,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -10525,7 +11720,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -10552,7 +11752,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -10582,7 +11787,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -10604,7 +11814,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -10665,7 +11880,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -10687,7 +11907,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -10719,7 +11944,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -10746,7 +11976,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -10776,7 +12011,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -10798,7 +12038,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -10859,7 +12104,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -10881,7 +12131,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -10913,7 +12168,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -10940,7 +12200,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -10970,7 +12235,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -10992,7 +12262,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -11053,7 +12328,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -11075,7 +12355,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -11107,7 +12392,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -11134,7 +12424,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -11164,7 +12459,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -11186,7 +12486,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -11247,7 +12552,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -11269,7 +12579,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -11301,7 +12616,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -11328,7 +12648,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -11358,7 +12683,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -11380,7 +12710,12 @@ declare const damAssetQueryContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -11423,7 +12758,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -11437,7 +12777,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -11460,7 +12805,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -11500,7 +12850,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -11528,7 +12883,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -11559,7 +12919,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -11582,7 +12947,12 @@ declare const damAssetQueryContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -11617,7 +12987,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -11657,7 +13032,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -11685,7 +13065,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -11717,7 +13102,12 @@ declare const damAssetQueryContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -11740,7 +13130,12 @@ declare const damAssetQueryContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -11896,7 +13291,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -11926,7 +13326,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -12456,7 +13861,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -12559,7 +13969,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -12671,7 +14086,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -12694,7 +14114,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -12746,7 +14171,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -12768,7 +14198,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -12800,7 +14235,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -12827,7 +14267,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -12857,7 +14302,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -12879,7 +14329,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -12940,7 +14395,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -12962,7 +14422,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -12994,7 +14459,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -13021,7 +14491,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -13051,7 +14526,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -13073,7 +14553,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -13134,7 +14619,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -13156,7 +14646,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -13188,7 +14683,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -13215,7 +14715,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -13245,7 +14750,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -13267,7 +14777,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -13328,7 +14843,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -13350,7 +14870,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -13382,7 +14907,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -13409,7 +14939,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -13439,7 +14974,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -13461,7 +15001,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -13522,7 +15067,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -13544,7 +15094,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -13576,7 +15131,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -13603,7 +15163,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -13633,7 +15198,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -13655,7 +15225,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -13716,7 +15291,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -13738,7 +15318,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -13770,7 +15355,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -13797,7 +15387,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -13827,7 +15422,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -13849,7 +15449,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -13892,7 +15497,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -13906,7 +15516,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -13929,7 +15544,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -13969,7 +15589,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -13997,7 +15622,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -14028,7 +15658,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -14051,7 +15686,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -14086,7 +15726,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -14126,7 +15771,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -14154,7 +15804,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -14186,7 +15841,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -14209,7 +15869,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -14247,7 +15912,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -14277,7 +15947,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -14807,7 +16482,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -14910,7 +16590,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -15022,7 +16707,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -15045,7 +16735,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -15097,7 +16792,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -15119,7 +16819,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -15151,7 +16856,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -15178,7 +16888,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -15208,7 +16923,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -15230,7 +16950,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -15291,7 +17016,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -15313,7 +17043,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -15345,7 +17080,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -15372,7 +17112,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -15402,7 +17147,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -15424,7 +17174,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -15485,7 +17240,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -15507,7 +17267,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -15539,7 +17304,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -15566,7 +17336,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -15596,7 +17371,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -15618,7 +17398,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -15679,7 +17464,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -15701,7 +17491,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -15733,7 +17528,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -15760,7 +17560,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -15790,7 +17595,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -15812,7 +17622,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -15873,7 +17688,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -15895,7 +17715,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -15927,7 +17752,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -15954,7 +17784,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -15984,7 +17819,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -16006,7 +17846,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -16067,7 +17912,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -16089,7 +17939,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -16121,7 +17976,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -16148,7 +18008,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -16178,7 +18043,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -16200,7 +18070,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -16243,7 +18118,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -16257,7 +18137,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -16280,7 +18165,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -16320,7 +18210,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -16348,7 +18243,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -16379,7 +18279,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -16402,7 +18307,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -16437,7 +18347,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -16477,7 +18392,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -16505,7 +18425,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -16537,7 +18462,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -16560,7 +18490,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -16738,7 +18673,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -16768,7 +18708,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -17298,7 +19243,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -17401,7 +19351,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -17513,7 +19468,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -17536,7 +19496,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -17588,7 +19553,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -17610,7 +19580,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -17642,7 +19617,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -17669,7 +19649,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -17699,7 +19684,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -17721,7 +19711,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -17782,7 +19777,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -17804,7 +19804,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -17836,7 +19841,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -17863,7 +19873,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -17893,7 +19908,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -17915,7 +19935,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -17976,7 +20001,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -17998,7 +20028,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -18030,7 +20065,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -18057,7 +20097,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -18087,7 +20132,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -18109,7 +20159,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -18170,7 +20225,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -18192,7 +20252,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -18224,7 +20289,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -18251,7 +20321,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -18281,7 +20356,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -18303,7 +20383,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -18364,7 +20449,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -18386,7 +20476,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -18418,7 +20513,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -18445,7 +20545,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -18475,7 +20580,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -18497,7 +20607,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -18558,7 +20673,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -18580,7 +20700,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -18612,7 +20737,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -18639,7 +20769,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -18669,7 +20804,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -18691,7 +20831,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -18734,7 +20879,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -18748,7 +20898,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -18771,7 +20926,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -18811,7 +20971,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -18839,7 +21004,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -18870,7 +21040,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -18893,7 +21068,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -18928,7 +21108,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -18968,7 +21153,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -18996,7 +21186,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -19028,7 +21223,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -19051,7 +21251,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -19089,7 +21294,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -19119,7 +21329,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -19649,7 +21864,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -19752,7 +21972,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -19864,7 +22089,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -19887,7 +22117,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -19939,7 +22174,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -19961,7 +22201,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -19993,7 +22238,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -20020,7 +22270,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -20050,7 +22305,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -20072,7 +22332,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -20133,7 +22398,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -20155,7 +22425,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -20187,7 +22462,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -20214,7 +22494,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -20244,7 +22529,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -20266,7 +22556,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -20327,7 +22622,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -20349,7 +22649,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -20381,7 +22686,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -20408,7 +22718,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -20438,7 +22753,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -20460,7 +22780,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -20521,7 +22846,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -20543,7 +22873,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -20575,7 +22910,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -20602,7 +22942,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -20632,7 +22977,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -20654,7 +23004,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -20715,7 +23070,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -20737,7 +23097,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -20769,7 +23134,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -20796,7 +23166,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -20826,7 +23201,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -20848,7 +23228,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -20909,7 +23294,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -20931,7 +23321,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -20963,7 +23358,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -20990,7 +23390,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -21020,7 +23425,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -21042,7 +23452,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -21085,7 +23500,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -21099,7 +23519,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -21122,7 +23547,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -21162,7 +23592,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -21190,7 +23625,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -21221,7 +23661,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -21244,7 +23689,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -21279,7 +23729,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -21319,7 +23774,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -21347,7 +23807,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -21379,7 +23844,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -21402,7 +23872,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -21497,7 +23972,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -21527,7 +24007,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -22057,7 +24542,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -22160,7 +24650,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -22272,7 +24767,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -22295,7 +24795,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -22347,7 +24852,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -22369,7 +24879,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -22401,7 +24916,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -22428,7 +24948,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -22458,7 +24983,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -22480,7 +25010,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -22541,7 +25076,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -22563,7 +25103,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -22595,7 +25140,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -22622,7 +25172,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -22652,7 +25207,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -22674,7 +25234,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -22735,7 +25300,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -22757,7 +25327,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -22789,7 +25364,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -22816,7 +25396,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -22846,7 +25431,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -22868,7 +25458,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -22929,7 +25524,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -22951,7 +25551,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -22983,7 +25588,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -23010,7 +25620,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -23040,7 +25655,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -23062,7 +25682,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -23123,7 +25748,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -23145,7 +25775,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -23177,7 +25812,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -23204,7 +25844,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -23234,7 +25879,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -23256,7 +25906,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -23317,7 +25972,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -23339,7 +25999,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -23371,7 +26036,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -23398,7 +26068,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -23428,7 +26103,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -23450,7 +26130,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -23493,7 +26178,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -23507,7 +26197,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -23530,7 +26225,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -23570,7 +26270,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -23598,7 +26303,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -23629,7 +26339,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -23652,7 +26367,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -23687,7 +26407,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -23727,7 +26452,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -23755,7 +26485,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -23787,7 +26522,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -23810,7 +26550,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -23848,7 +26593,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -23878,7 +26628,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -24408,7 +27163,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -24511,7 +27271,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -24623,7 +27388,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -24646,7 +27416,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -24698,7 +27473,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -24720,7 +27500,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -24752,7 +27537,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -24779,7 +27569,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -24809,7 +27604,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -24831,7 +27631,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -24892,7 +27697,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -24914,7 +27724,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -24946,7 +27761,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -24973,7 +27793,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -25003,7 +27828,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -25025,7 +27855,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -25086,7 +27921,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -25108,7 +27948,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -25140,7 +27985,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -25167,7 +28017,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -25197,7 +28052,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -25219,7 +28079,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -25280,7 +28145,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -25302,7 +28172,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -25334,7 +28209,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -25361,7 +28241,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -25391,7 +28276,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -25413,7 +28303,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -25474,7 +28369,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -25496,7 +28396,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -25528,7 +28433,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -25555,7 +28465,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -25585,7 +28500,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -25607,7 +28527,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -25668,7 +28593,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -25690,7 +28620,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -25722,7 +28657,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -25749,7 +28689,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -25779,7 +28724,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -25801,7 +28751,12 @@ declare const damAssetMutationContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -25844,7 +28799,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -25858,7 +28818,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -25881,7 +28846,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -25921,7 +28891,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -25949,7 +28924,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -25980,7 +28960,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -26003,7 +28988,12 @@ declare const damAssetMutationContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -26038,7 +29028,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -26078,7 +29073,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -26106,7 +29106,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -26138,7 +29143,12 @@ declare const damAssetMutationContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -26161,7 +29171,12 @@ declare const damAssetMutationContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -26234,7 +29249,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -26264,7 +29284,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -26794,7 +29819,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -26897,7 +29927,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -27009,7 +30044,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -27032,7 +30072,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -27084,7 +30129,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -27114,7 +30164,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -27644,7 +30699,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -27747,7 +30807,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -27859,7 +30924,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -27882,7 +30952,12 @@ declare const damAssetMediaContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -28234,7 +31309,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -28264,7 +31344,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -28794,7 +31879,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -28897,7 +31987,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -29009,7 +32104,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -29032,7 +32132,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -29084,7 +32189,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -29106,7 +32216,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -29138,7 +32253,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -29165,7 +32285,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -29195,7 +32320,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -29217,7 +32347,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -29278,7 +32413,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -29300,7 +32440,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -29332,7 +32477,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -29359,7 +32509,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -29389,7 +32544,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -29411,7 +32571,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -29472,7 +32637,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -29494,7 +32664,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -29526,7 +32701,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -29553,7 +32733,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -29583,7 +32768,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -29605,7 +32795,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -29666,7 +32861,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -29688,7 +32888,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -29720,7 +32925,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -29747,7 +32957,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -29777,7 +32992,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -29799,7 +33019,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -29860,7 +33085,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -29882,7 +33112,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -29914,7 +33149,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -29941,7 +33181,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -29971,7 +33216,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -29993,7 +33243,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -30054,7 +33309,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -30076,7 +33336,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -30108,7 +33373,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -30135,7 +33405,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -30165,7 +33440,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -30187,7 +33467,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -30230,7 +33515,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -30244,7 +33534,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -30267,7 +33562,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -30307,7 +33607,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -30335,7 +33640,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -30366,7 +33676,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -30389,7 +33704,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -30424,7 +33744,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -30464,7 +33789,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -30492,7 +33822,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -30524,7 +33859,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -30547,7 +33887,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -30585,7 +33930,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -30615,7 +33965,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -31145,7 +34500,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -31248,7 +34608,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -31360,7 +34725,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -31383,7 +34753,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -31435,7 +34810,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -31457,7 +34837,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -31489,7 +34874,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -31516,7 +34906,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -31546,7 +34941,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -31568,7 +34968,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -31629,7 +35034,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -31651,7 +35061,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -31683,7 +35098,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -31710,7 +35130,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -31740,7 +35165,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -31762,7 +35192,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -31823,7 +35258,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -31845,7 +35285,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -31877,7 +35322,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -31904,7 +35354,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -31934,7 +35389,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -31956,7 +35416,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -32017,7 +35482,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -32039,7 +35509,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -32071,7 +35546,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -32098,7 +35578,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -32128,7 +35613,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -32150,7 +35640,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -32211,7 +35706,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -32233,7 +35733,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -32265,7 +35770,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -32292,7 +35802,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -32322,7 +35837,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -32344,7 +35864,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -32405,7 +35930,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -32427,7 +35957,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -32459,7 +35994,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -32486,7 +36026,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -32516,7 +36061,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -32538,7 +36088,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -32581,7 +36136,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -32595,7 +36155,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -32618,7 +36183,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -32658,7 +36228,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -32686,7 +36261,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -32717,7 +36297,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -32740,7 +36325,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -32775,7 +36365,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -32815,7 +36410,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -32843,7 +36443,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -32875,7 +36480,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -32898,7 +36508,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -32972,7 +36587,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -33002,7 +36622,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -33532,7 +37157,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -33635,7 +37265,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -33747,7 +37382,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -33770,7 +37410,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -33822,7 +37467,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -33844,7 +37494,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -33876,7 +37531,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -33903,7 +37563,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -33933,7 +37598,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -33955,7 +37625,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -34016,7 +37691,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -34038,7 +37718,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -34070,7 +37755,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -34097,7 +37787,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -34127,7 +37822,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -34149,7 +37849,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -34210,7 +37915,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -34232,7 +37942,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -34264,7 +37979,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -34291,7 +38011,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -34321,7 +38046,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -34343,7 +38073,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -34404,7 +38139,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -34426,7 +38166,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -34458,7 +38203,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -34485,7 +38235,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -34515,7 +38270,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -34537,7 +38297,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -34598,7 +38363,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -34620,7 +38390,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -34652,7 +38427,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -34679,7 +38459,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -34709,7 +38494,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -34731,7 +38521,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -34792,7 +38587,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -34814,7 +38614,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -34846,7 +38651,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -34873,7 +38683,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -34903,7 +38718,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -34925,7 +38745,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -34968,7 +38793,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -34982,7 +38812,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -35005,7 +38840,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -35045,7 +38885,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -35073,7 +38918,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -35104,7 +38954,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -35127,7 +38982,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -35162,7 +39022,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -35202,7 +39067,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -35230,7 +39100,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -35262,7 +39137,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -35285,7 +39165,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -35323,7 +39208,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -35353,7 +39243,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -35883,7 +39778,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -35986,7 +39886,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -36098,7 +40003,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -36121,7 +40031,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -36173,7 +40088,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -36195,7 +40115,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -36227,7 +40152,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -36254,7 +40184,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -36284,7 +40219,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -36306,7 +40246,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -36367,7 +40312,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -36389,7 +40339,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -36421,7 +40376,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -36448,7 +40408,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -36478,7 +40443,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -36500,7 +40470,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -36561,7 +40536,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -36583,7 +40563,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -36615,7 +40600,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -36642,7 +40632,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -36672,7 +40667,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -36694,7 +40694,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -36755,7 +40760,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -36777,7 +40787,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -36809,7 +40824,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -36836,7 +40856,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -36866,7 +40891,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -36888,7 +40918,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -36949,7 +40984,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -36971,7 +41011,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -37003,7 +41048,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -37030,7 +41080,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -37060,7 +41115,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -37082,7 +41142,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -37143,7 +41208,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "MetadataMetadata";
                             timings: {
@@ -37165,7 +41235,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterMetadataEntry";
                                 quality: "medium" | "high" | "sample";
@@ -37197,7 +41272,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "AnimatedPosterMetadataEntry";
                                 width: number;
@@ -37224,7 +41304,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PosterSeriesMetadataEntry";
                                 index: number;
@@ -37254,7 +41339,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             '@type': "TileSeriesMetadataMetadata";
                             timings: {
@@ -37276,7 +41366,12 @@ declare const damAssetSaveContracts: {
                                     s3_uri: string;
                                     s3_version_id: string;
                                     s3_etag: string;
-                                    s3_parts: number[];
+                                    s3_parts: {
+                                        "@type": "S3Part";
+                                        part_number: number;
+                                        etag: string;
+                                        size: number;
+                                    }[];
                                 };
                                 "@type": "PrevueMetadataEntry";
                                 width: number;
@@ -37319,7 +41414,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     metadata_metadata: {
                         file: {
@@ -37333,7 +41433,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "MetadataMetadata";
                         timings: {
@@ -37356,7 +41461,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterMetadataEntry";
                             quality: "medium" | "high" | "sample";
@@ -37396,7 +41506,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "AnimatedPosterMetadataEntry";
                             width: number;
@@ -37424,7 +41539,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PosterSeriesMetadataEntry";
                             index: number;
@@ -37455,7 +41575,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         '@type': "TileSeriesMetadataMetadata";
                         timings: {
@@ -37478,7 +41603,12 @@ declare const damAssetSaveContracts: {
                                 s3_uri: string;
                                 s3_version_id: string;
                                 s3_etag: string;
-                                s3_parts: number[];
+                                s3_parts: {
+                                    "@type": "S3Part";
+                                    part_number: number;
+                                    etag: string;
+                                    size: number;
+                                }[];
                             };
                             "@type": "PrevueMetadataEntry";
                             width: number;
@@ -37513,7 +41643,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterMetadataEntry";
                         quality: "medium" | "high" | "sample";
@@ -37553,7 +41688,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "AnimatedPosterMetadataEntry";
                         width: number;
@@ -37581,7 +41721,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PosterSeriesMetadataEntry";
                         index: number;
@@ -37613,7 +41758,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TileSeriesMetadataMetadata";
                     timings: {
@@ -37636,7 +41786,12 @@ declare const damAssetSaveContracts: {
                             s3_uri: string;
                             s3_version_id: string;
                             s3_etag: string;
-                            s3_parts: number[];
+                            s3_parts: {
+                                "@type": "S3Part";
+                                part_number: number;
+                                etag: string;
+                                size: number;
+                            }[];
                         };
                         "@type": "PrevueMetadataEntry";
                         width: number;
@@ -37728,7 +41883,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -37758,7 +41918,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -38288,7 +42453,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -38391,7 +42561,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -38503,7 +42678,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -38526,7 +42706,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {
@@ -38578,7 +42763,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -38608,7 +42798,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "ImageMetadata";
                     sharp: {
@@ -39138,7 +43333,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "TextureMetadata";
                     timings: {
@@ -39241,7 +43441,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "VideoMetadata";
                     ffprobe: {
@@ -39353,7 +43558,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     timings: {
                         "@type": "FileTimings";
@@ -39376,7 +43586,12 @@ declare const damAssetSaveContracts: {
                         s3_uri: string;
                         s3_version_id: string;
                         s3_etag: string;
-                        s3_parts: number[];
+                        s3_parts: {
+                            "@type": "S3Part";
+                            part_number: number;
+                            etag: string;
+                            size: number;
+                        }[];
                     };
                     '@type': "MetadataMetadata";
                     timings: {

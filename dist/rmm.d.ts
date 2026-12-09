@@ -2640,6 +2640,7 @@ export declare const rmmAdminContracts: {
         }, z.core.$strip>;
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"CreateDeviceAgentRequest">;
+            client_request_token: z.ZodOptional<z.ZodString>;
             agent_data: z.ZodObject<{
                 "@type": z.ZodDefault<z.ZodString>;
                 name: z.ZodString;

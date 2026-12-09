@@ -59,6 +59,7 @@ export declare const enclaveContracts: {
     addToken: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
         body: z.ZodObject<{
             '@type': z.ZodLiteral<"AddTokenRequest">;
+            client_request_token: z.ZodOptional<z.ZodString>;
             ref_id: z.ZodString;
             token: z.ZodString;
         }, z.core.$strip>;

@@ -595,6 +595,26 @@ export const damRouteErrors = {
 			UploadNotFoundError: definitions.E2009,
 		},
 	},
+	externalUploadCallbacks: {
+		default: definitions.E2011,
+		request: { UploadBadRequestError: definitions.E2156 },
+		response: { UploadBadGatewayError: definitions.E2153 },
+		byName: {
+			UploadBadGatewayError: definitions.E2153, UploadBadRequestError: definitions.E2156,
+			UploadForbiddenError: definitions.E2018, UploadGoneError: definitions.E2010,
+			UploadNotFoundError: definitions.E2009,
+		},
+	},
+	adoptCompletedUpload: {
+		default: definitions.E2023,
+		request: { UploadBadRequestError: definitions.E2158 },
+		response: { UploadBadGatewayError: definitions.E2159 },
+		byName: {
+			UploadBadGatewayError: definitions.E2159, UploadBadRequestError: definitions.E2158,
+			UploadForbiddenError: definitions.E2022, UploadGoneError: definitions.E2021,
+			UploadNotFoundError: definitions.E2020,
+		},
+	},
 	registerPart: {
 		default: definitions.E2019,
 		request: {

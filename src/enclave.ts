@@ -12,6 +12,7 @@ import { definePingContract } from './ping.js';
 
 type Definition = { code: string; status: number; message: string };
 const errors = {
+	addConflict: { code: 'E2082', status: 409, message: 'Client request token conflicts with a different or in-progress request.' },
 	addGateway: { code: 'E2011', status: 502, message: 'Invalid response while adding the token' },
 	addRequest: { code: 'E2001', status: 400, message: 'Invalid request body' },
 	addValidation: { code: 'E2012', status: 500, message: 'Internal validation error while adding the token' },
@@ -68,7 +69,7 @@ export const enclaveContracts = {
 		method: 'POST', path: '/api/v1/enclave/tokens', operationId: 'addToken',
 		input: z.object({ body: AddTokenBodySchema }), body: AddTokenResponseSchema, status: 201,
 		defaultError: errors.addDefault, authenticated: true,
-		byName: { EnclaveBadGatewayError: errors.addGateway, EnclaveBadRequestError: errors.addRequest, ZodError: errors.addValidation },
+		byName: { EnclaveBadGatewayError: errors.addGateway, EnclaveBadRequestError: errors.addRequest, IdempotencyConflictError: errors.addConflict, ZodError: errors.addValidation },
 	}),
 	revokeToken: defineEnclaveContract({
 		method: 'DELETE', path: '/api/v1/enclave/tokens', operationId: 'revokeToken',
