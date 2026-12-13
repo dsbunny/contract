@@ -19,7 +19,7 @@
 		"@dsbunny/capdb-schema": "github:dsbunny/capdb-schema#de33c85",
 		"@dsbunny/dam-schema": "github:dsbunny/dam-schema#20053a9",
 		"@dsbunny/app-store-schema": "github:dsbunny/app-store-schema#6173e2a",
-		"@dsbunny/app-store-proxy-schema": "github:dsbunny/app-store-proxy-schema#100d4ac",
+		"@dsbunny/app-store-proxy-schema": "github:dsbunny/app-store-proxy-schema#d990700",
 		"@dsbunny/enclave-schema": "github:dsbunny/enclave-schema#3f7930f",
 		"@dsbunny/error-schema": "github:dsbunny/error-schema#9f22488",
 		"@dsbunny/publisher-schema": "github:dsbunny/publisher-schema#ee5259f",

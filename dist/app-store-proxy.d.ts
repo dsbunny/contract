@@ -1035,7 +1035,17 @@ export declare const appStoreProxyContracts: {
             };
         };
     } & Record<never, never>>;
-    list: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{}, z.core.$strip>, z.ZodObject<{
+    list: import("@orpc/contract").ContractProcedureBuilderWithInputOutput<z.ZodObject<{
+        query: z.ZodObject<{
+            sort_by: z.ZodOptional<z.ZodString>;
+            sort_dir: z.ZodOptional<z.ZodString>;
+            max_results: z.ZodOptional<z.ZodString>;
+            next_token: z.ZodOptional<z.ZodString>;
+            q: z.ZodOptional<z.ZodString>;
+            app_id: z.ZodOptional<z.ZodCodec<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>, z.ZodArray<z.ZodString>>>;
+            tags: z.ZodOptional<z.ZodCodec<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>, z.ZodArray<z.ZodString>>>;
+        }, z.core.$strip>;
+    }, z.core.$strip>, z.ZodObject<{
         status: z.ZodLiteral<200>;
         body: z.ZodObject<{
             "@type": z.ZodLiteral<"ListAppsResponse">;
@@ -1045,6 +1055,7 @@ export declare const appStoreProxyContracts: {
                 name: z.ZodString;
                 versions: z.ZodArray<z.ZodString>;
             }, z.core.$strip>>;
+            next_token: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>;
     }, z.core.$strip>, import("@orpc/contract").MergedErrorMap<Record<never, never>, {
         BAD_REQUEST: {

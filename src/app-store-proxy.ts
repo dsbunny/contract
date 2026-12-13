@@ -10,7 +10,7 @@ import {
 	InstallBodySchema, InstallResponseSchema, FinalizeUploadBodySchema, FinalizeUploadResponseSchema,
 	MultipartCallbackQuerySchema, MultipartCreateInputSchema, MultipartPartInputSchema, MultipartCompleteInputSchema,
 	MultipartCallbacksResponseSchema, MultipartPartResponseSchema, MultipartCompleteResponseSchema, MultipartAbortResponseSchema,
-	ListAppsResponseSchema, TransferIdParamsSchema,
+	ListAppsQuerySchema, ListAppsResponseSchema, TransferIdParamsSchema,
 	StoreDownloadAuditBodySchema, StoreDownloadAuditResponseSchema,
 } from '@dsbunny/app-store-proxy-schema';
 import { definePingContract } from './ping.js';
@@ -108,7 +108,7 @@ export const appStoreProxyContracts = {
 	}),
 	list: defineAppStoreProxyContract({
 		method: 'GET', path: '/api/v1/apps', operationId: 'listApps', summary: 'List installed apps.',
-		status: 200, input: z.object({}), body: ListAppsResponseSchema, implemented: true,
+		status: 200, input: z.object({ query: ListAppsQuerySchema }), body: ListAppsResponseSchema, implemented: true,
 	}),
 	get: defineAppStoreProxyContract({
 		method: 'GET', path: '/api/v1/apps/{app_id}', operationId: 'getApp', summary: 'Get an app and its licenses.',
