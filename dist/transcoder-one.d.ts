@@ -858,10 +858,15 @@ export declare const transcoderOneContracts: {
                         s3_base_uri: z.ZodString;
                         s3_bucket_url: z.ZodURL;
                         s3_filename_format: z.ZodString;
-                        metadata_s3_filename: z.ZodString;
-                        metadata_s3_uri: z.ZodString;
-                        metadata_url: z.ZodURL;
-                        metadata_content_type: z.ZodString;
+                        metadata: z.ZodObject<{
+                            "@type": z.ZodLiteral<"S3Target">;
+                            content_type: z.ZodString;
+                            s3_uri: z.ZodString;
+                            s3_filename: z.ZodString;
+                            head_object_url: z.ZodURL;
+                            put_object_url: z.ZodURL;
+                            create_multipart_upload_url: z.ZodOptional<z.ZodURL>;
+                        }, z.core.$strip>;
                     }, z.core.$strip>;
                 }, z.core.$strip>;
             }, z.core.$strip>, z.ZodObject<{

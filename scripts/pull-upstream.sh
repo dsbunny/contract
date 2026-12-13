@@ -5,6 +5,8 @@
 set -e
 
 UPSTREAM_REPO_PATH="../melanie/packages/contract"
+APP_STORE_SCHEMA_COMMIT=$(cd ../app-store-schema && git rev-parse --short HEAD)
+APP_STORE_PROXY_SCHEMA_COMMIT=$(cd ../app-store-proxy-schema && git rev-parse --short HEAD)
 CANVASDB_SCHEMA_COMMIT=$(cd ../canvasdb-schema && git rev-parse --short HEAD)
 CAPDB_SCHEMA_COMMIT=$(cd ../capdb-schema && git rev-parse --short HEAD)
 DAM_SCHEMA_COMMIT=$(cd ../dam-schema && git rev-parse --short HEAD)
@@ -30,6 +32,8 @@ rsync -av --delete \
 
 jq \
 	--tab \
+	--arg app_store_commit "$APP_STORE_SCHEMA_COMMIT" \
+	--arg app_store_proxy_commit "$APP_STORE_PROXY_SCHEMA_COMMIT" \
 	--arg canvasdb_commit "$CANVASDB_SCHEMA_COMMIT" \
 	--arg capdb_commit "$CAPDB_SCHEMA_COMMIT" \
 	--arg dam_commit "$DAM_SCHEMA_COMMIT" \
@@ -43,6 +47,8 @@ jq \
 	--arg viewport_agent_commit "$VIEWPORT_AGENT_SCHEMA_COMMIT" \
 	--arg registry_commit "$ZOD_REGISTRY_COMMIT" \
 	'
+	.peerDependencies["@dsbunny/app-store-schema"]		= "github:dsbunny/app-store-schema"						|
+	.peerDependencies["@dsbunny/app-store-proxy-schema"]	= "github:dsbunny/app-store-proxy-schema"					|
 	.peerDependencies["@dsbunny/canvasdb-schema"]		= "github:dsbunny/canvasdb-schema"						|
 	.peerDependencies["@dsbunny/capdb-schema"]		= "github:dsbunny/capdb-schema"							|
 	.peerDependencies["@dsbunny/dam-schema"]		= "github:dsbunny/dam-schema"							|
@@ -55,6 +61,8 @@ jq \
 	.peerDependencies["@dsbunny/transcoder-three-schema"]	= "github:dsbunny/transcoder-three-schema"					|
 	.peerDependencies["@dsbunny/viewport-agent-schema"]	= "github:dsbunny/viewport-agent-schema"					|
 	.peerDependencies["@dsbunny/zod-registry"]		= "github:dsbunny/zod-registry"							|
+	.devDependencies["@dsbunny/app-store-schema"]		= ("github:dsbunny/app-store-schema#" + $app_store_commit)			|
+	.devDependencies["@dsbunny/app-store-proxy-schema"]	= ("github:dsbunny/app-store-proxy-schema#" + $app_store_proxy_commit)		|
 	.devDependencies["@dsbunny/canvasdb-schema"]		= ("github:dsbunny/canvasdb-schema#" + $canvasdb_commit)			|
 	.devDependencies["@dsbunny/capdb-schema"]		= ("github:dsbunny/capdb-schema#" + $capdb_commit)				|
 	.devDependencies["@dsbunny/dam-schema"]			= ("github:dsbunny/dam-schema#" + $dam_commit)					|
